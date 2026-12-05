@@ -1,20 +1,20 @@
 {
   "schema": 2,
-  "release": "2026.12.2-20261202184920",
+  "release": "2026.12.5-20261205191033",
   "worldbookName": "新中市整合版（更新）",
   "worldbookNamePrefix": "新中市整合版",
-  "notes": "2026.12.2\n- 玩家已有同伴时，广场、街边等公共场所仍可遇见按自己行程活动的人。连续几场剧情中，单独描写或参与行动的配角至少八成取自已有角色子目；确无设定身份的临时岗位可用泛称。\n- 专属预设调整常规剧情收尾。同伴可以自行处理分内或已受托的事，剧情随动作和结果推进。只有确实需要玩家提供信息、同意或选择时才向玩家发问。\n\n2026.11.29\n- 修复小手机座位表的六处名册差异。高二G班补齐柊筱娅，大二补齐桐生萌郁，高二K班补齐椎名真由理，初二A班补齐森亚琉琉歌，小学A班补齐小之森夏音，高三A班更正为夏空·托卡塔。\n- 学生总名册与各班名册已对齐。已有座位表在打开时按班级名册补齐成员，保留其他同学原有座位。\n- 更新全岛着装风气。成年人可将内衣外露纳入日常穿搭。玲雅集团凭借丝袜、内衣与高端服饰的市场地位，在幕后推动这股潮流。\n- 工作装也允许采用内衣可见的搭配。成年员工可敞穿制服上衣，岗位的明确扣合、防护和卫生要求照常执行。\n",
+  "notes": "2026.12.5\n- 加强具名配角的出场规则。已有角色子目的人物首次单独出场时，按视角和既有认知写出姓名。林宅按地点、职责、时段与当前分支安排具名女仆。\n- 将情侣飞行棋接入普通 NSFW 分流。明确开玩时按需取得既有规则，普通飞行棋、仅询问或拒玩时使用原有分流。\n- 将薇薇的 11 个完整音源加入小手机、共享歌单和剧情播放器，并接入甘城光辉游乐园的驻场歌单。区分薇薇现场演唱、原声翻唱参考、双人原声与钢琴曲。5 个短版已从对象存储移除。\n- 电视音乐节目实际播出收录曲目时可显示对应播放器。直播与回放依曲名和表演者选择录音，区分 B 小町团版和星野爱独唱版。\n\n2026.12.2\n- 玩家已有同伴时，广场、街边等公共场所仍可遇见按自己行程活动的人。连续几场剧情中，单独描写或参与行动的配角至少八成取自已有角色子目；确无设定身份的临时岗位可用泛称。\n- 专属预设调整常规剧情收尾。同伴可以自行处理分内或已受托的事，剧情随动作和结果推进。只有确实需要玩家提供信息、同意或选择时才向玩家发问。\n",
   "components": {
     "shell": {
       "label": "手机主脚本",
-      "bytes": 6790987,
-      "sha256": "af479c53195d1096db8fd160c6c1566a15786ecfd5b30b6edd7cd459c916d740",
-      "path": "assets/af479c53195d1096db8fd160c6c1566a15786ecfd5b30b6edd7cd459c916d740/shell.js",
+      "bytes": 6812865,
+      "sha256": "278fbe0d163436542a378ad179d98270fc5ad643f3879e050aae3120822f06ed",
+      "path": "assets/278fbe0d163436542a378ad179d98270fc5ad643f3879e050aae3120822f06ed/shell.js",
       "kind": "script",
       "name": "新中市通讯 · 验证版 1.0",
-      "contentHash": "9902aa8a",
+      "contentHash": "5a4097df",
       "compatibleHashes": [
-        "9902aa8a"
+        "5a4097df"
       ]
     },
     "updater": {
@@ -47,31 +47,31 @@
     },
     "world": {
       "label": "世界书",
-      "bytes": 19282810,
-      "sha256": "fe7121009b39942ccedd4a10ad4724a7d27353e70d1638bd77a86654b6e11b9d",
-      "path": "assets/fe7121009b39942ccedd4a10ad4724a7d27353e70d1638bd77a86654b6e11b9d/worldbook.json",
+      "bytes": 19287601,
+      "sha256": "548072b8bb8836e17bdb1b4b378822d12cbdf08b368199bfd720e69f3f88dc65",
+      "path": "assets/548072b8bb8836e17bdb1b4b378822d12cbdf08b368199bfd720e69f3f88dc65/worldbook.json",
       "kind": "world",
-      "contentHash": "c10cb46c",
+      "contentHash": "4e0839d3",
       "compatibleHashes": [
-        "c10cb46c"
+        "4e0839d3"
       ]
     },
     "fields": {
       "label": "开场白与描述",
       "bytes": 852793,
-      "sha256": "98d4ae39602174eccb4a83475d2342b88076a89099c9e7bfc785a95ee6f2e3a3",
-      "path": "assets/98d4ae39602174eccb4a83475d2342b88076a89099c9e7bfc785a95ee6f2e3a3/cardfields.json",
+      "sha256": "d4e034fac5b1edfb6aec45bbb1e9a8d00e302cccf1f33e9f32366698f67bb307",
+      "path": "assets/d4e034fac5b1edfb6aec45bbb1e9a8d00e302cccf1f33e9f32366698f67bb307/cardfields.json",
       "kind": "fields",
-      "contentHash": "b3cdbc5a",
+      "contentHash": "2bb03f90",
       "fieldHashes": {
-        "version": "9edc5c0e",
-        "first_messages": "f8ab61c7",
+        "version": "a8edb4ed",
+        "first_messages": "9b37d94e",
         "creator": "806ccad4",
         "creator_notes": "b005410d",
         "description": "ffcaaa85"
       },
       "compatibleHashes": [
-        "b3cdbc5a"
+        "2bb03f90"
       ]
     },
     "managed": {
@@ -205,10 +205,10 @@
       "apiId": "openai",
       "autoSelect": false,
       "label": "专属预设（不自动选择）",
-      "bytes": 335983,
-      "sha256": "831a92e16afd13f1b9cc84325f535c11ebede578be4a419ef186afccc7ed9b07",
-      "contentHash": "e602e4db",
-      "path": "assets/831a92e16afd13f1b9cc84325f535c11ebede578be4a419ef186afccc7ed9b07/preset.json"
+      "bytes": 338250,
+      "sha256": "5546837c6734f3886e1aa3e8e7fc360d96052b6bfd94daaceeb6d537fb02e86a",
+      "contentHash": "ca6bff4e",
+      "path": "assets/5546837c6734f3886e1aa3e8e7fc360d96052b6bfd94daaceeb6d537fb02e86a/preset.json"
     }
   }
 }

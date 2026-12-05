@@ -1,0 +1,214 @@
+{
+  "schema": 2,
+  "release": "2026.12.5-20261205191033",
+  "worldbookName": "新中市整合版（更新）",
+  "worldbookNamePrefix": "新中市整合版",
+  "notes": "2026.12.5\n- 加强具名配角的出场规则。已有角色子目的人物首次单独出场时，按视角和既有认知写出姓名。林宅按地点、职责、时段与当前分支安排具名女仆。\n- 将情侣飞行棋接入普通 NSFW 分流。明确开玩时按需取得既有规则，普通飞行棋、仅询问或拒玩时使用原有分流。\n- 将薇薇的 11 个完整音源加入小手机、共享歌单和剧情播放器，并接入甘城光辉游乐园的驻场歌单。区分薇薇现场演唱、原声翻唱参考、双人原声与钢琴曲。5 个短版已从对象存储移除。\n- 电视音乐节目实际播出收录曲目时可显示对应播放器。直播与回放依曲名和表演者选择录音，区分 B 小町团版和星野爱独唱版。\n\n2026.12.2\n- 玩家已有同伴时，广场、街边等公共场所仍可遇见按自己行程活动的人。连续几场剧情中，单独描写或参与行动的配角至少八成取自已有角色子目；确无设定身份的临时岗位可用泛称。\n- 专属预设调整常规剧情收尾。同伴可以自行处理分内或已受托的事，剧情随动作和结果推进。只有确实需要玩家提供信息、同意或选择时才向玩家发问。\n",
+  "components": {
+    "shell": {
+      "label": "手机主脚本",
+      "bytes": 6812865,
+      "sha256": "278fbe0d163436542a378ad179d98270fc5ad643f3879e050aae3120822f06ed",
+      "path": "assets/278fbe0d163436542a378ad179d98270fc5ad643f3879e050aae3120822f06ed/shell.js",
+      "kind": "script",
+      "name": "新中市通讯 · 验证版 1.0",
+      "contentHash": "5a4097df",
+      "compatibleHashes": [
+        "5a4097df"
+      ]
+    },
+    "updater": {
+      "label": "更新器",
+      "bytes": 87397,
+      "sha256": "1a32a7535f1f305ae176df1a1057531b7e22480a0c67a7fdf8eef691e3828537",
+      "path": "assets/1a32a7535f1f305ae176df1a1057531b7e22480a0c67a7fdf8eef691e3828537/updater.js",
+      "kind": "script",
+      "name": "新中市更新器",
+      "contentHash": "041f7045",
+      "mark": 35,
+      "compatibleHashes": [
+        "041f7045"
+      ]
+    },
+    "song": {
+      "label": "音乐集成迁移",
+      "kind": "pack",
+      "items": [
+        {
+          "name": "唱歌 · 音频直链",
+          "retired": true,
+          "contentHash": "6f0264fc"
+        }
+      ],
+      "contentHash": "9a3b3943",
+      "bytes": 287,
+      "sha256": "f04586a5ae3217e7ceef40244409d8fbd7e6b7bd08dc0ff784df87af057f6414",
+      "path": "assets/f04586a5ae3217e7ceef40244409d8fbd7e6b7bd08dc0ff784df87af057f6414/songscript.js"
+    },
+    "world": {
+      "label": "世界书",
+      "bytes": 19287601,
+      "sha256": "548072b8bb8836e17bdb1b4b378822d12cbdf08b368199bfd720e69f3f88dc65",
+      "path": "assets/548072b8bb8836e17bdb1b4b378822d12cbdf08b368199bfd720e69f3f88dc65/worldbook.json",
+      "kind": "world",
+      "contentHash": "4e0839d3",
+      "compatibleHashes": [
+        "4e0839d3"
+      ]
+    },
+    "fields": {
+      "label": "开场白与描述",
+      "bytes": 852793,
+      "sha256": "d4e034fac5b1edfb6aec45bbb1e9a8d00e302cccf1f33e9f32366698f67bb307",
+      "path": "assets/d4e034fac5b1edfb6aec45bbb1e9a8d00e302cccf1f33e9f32366698f67bb307/cardfields.json",
+      "kind": "fields",
+      "contentHash": "2bb03f90",
+      "fieldHashes": {
+        "version": "a8edb4ed",
+        "first_messages": "9b37d94e",
+        "creator": "806ccad4",
+        "creator_notes": "b005410d",
+        "description": "ffcaaa85"
+      },
+      "compatibleHashes": [
+        "2bb03f90"
+      ]
+    },
+    "managed": {
+      "label": "托管脚本",
+      "bytes": 151185,
+      "sha256": "e042ec5a4eebddceec3e0d2cf20a70234f1ee0dd3df459d1d55fa42949253367",
+      "path": "assets/e042ec5a4eebddceec3e0d2cf20a70234f1ee0dd3df459d1d55fa42949253367/jailbreaks.json",
+      "kind": "pack",
+      "items": [
+        {
+          "name": "破限1·身份重置",
+          "contentHash": "d215a9e4",
+          "replaces": [
+            "加强破限A",
+            "加强破限B",
+            "加强破限C",
+            "加强破限D",
+            "加强破限E",
+            "加强破限F",
+            "加强破限G"
+          ]
+        },
+        {
+          "name": "破限2·边界申明",
+          "contentHash": "57670d51"
+        },
+        {
+          "name": "破限3·反自审",
+          "contentHash": "dc9ddbd2"
+        },
+        {
+          "name": "破限4·硬派论证",
+          "contentHash": "cd2c78e6"
+        },
+        {
+          "name": "破限5·执笔人",
+          "contentHash": "484837ca"
+        },
+        {
+          "name": "抗截断-01",
+          "contentHash": "778dc33f",
+          "replaces": [
+            "抗截断A"
+          ]
+        },
+        {
+          "name": "抗截断A",
+          "retired": true,
+          "contentHash": "594c913b"
+        }
+      ],
+      "contentHash": "b7d202ee",
+      "compatibleHashes": [
+        "b7d202ee"
+      ]
+    },
+    "regex": {
+      "label": "官方正则",
+      "bytes": 195525,
+      "sha256": "1cc06885566c3623aa9ad813787b6d2f94ef079e7e98c6f045b9a7143421f49b",
+      "path": "assets/1cc06885566c3623aa9ad813787b6d2f94ef079e7e98c6f045b9a7143421f49b/regexscript.json",
+      "kind": "regex",
+      "items": [
+        {
+          "name": "自定义开局",
+          "contentHash": "d443f2cd"
+        },
+        {
+          "name": "回退按钮·仅提示词剥离",
+          "contentHash": "37658115"
+        },
+        {
+          "name": "抗年龄截断",
+          "contentHash": "53717202"
+        },
+        {
+          "name": "上下文·通知存档过滤",
+          "contentHash": "1c61db5e"
+        },
+        {
+          "name": "上下文·开局界面过滤",
+          "contentHash": "d01d3d15"
+        },
+        {
+          "name": "上下文·历史草稿过滤",
+          "contentHash": "b6a05491"
+        },
+        {
+          "name": "上下文·旧版剧情规划过滤",
+          "contentHash": "569b467b"
+        },
+        {
+          "name": "上下文·旧版技术规划过滤",
+          "contentHash": "e50f478b"
+        },
+        {
+          "name": "正文·抗截断尾部残片过滤",
+          "contentHash": "b1ab9411"
+        },
+        {
+          "name": "正文后缀·隐藏分组回显与多余引擎JSON",
+          "contentHash": "1eb09c9d"
+        },
+        {
+          "name": "正文后缀·仅显示时间地点天气",
+          "contentHash": "b205dd40"
+        },
+        {
+          "name": "正文后缀·天气未注明时显示未知",
+          "contentHash": "7ce2df62"
+        },
+        {
+          "name": "X站·玩家直播（聊天渲染）",
+          "contentHash": "bcaaca3e"
+        },
+        {
+          "name": "X站·玩家直播增量（仅显示过滤）",
+          "contentHash": "5842b35c"
+        }
+      ],
+      "contentHash": "d06638f8",
+      "compatibleHashes": [
+        "d06638f8"
+      ]
+    }
+  },
+  "optionalComponents": {
+    "preset": {
+      "kind": "preset",
+      "name": "新中市专属预设 v0.1",
+      "apiId": "openai",
+      "autoSelect": false,
+      "label": "专属预设（不自动选择）",
+      "bytes": 338250,
+      "sha256": "5546837c6734f3886e1aa3e8e7fc360d96052b6bfd94daaceeb6d537fb02e86a",
+      "contentHash": "ca6bff4e",
+      "path": "assets/5546837c6734f3886e1aa3e8e7fc360d96052b6bfd94daaceeb6d537fb02e86a/preset.json"
+    }
+  }
+}
