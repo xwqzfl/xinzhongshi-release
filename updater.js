@@ -1,4 +1,4 @@
-/*XZS_UPDATER:36*/
+/*XZS_UPDATER:37*/
 /* Shared canonical forms: browser updater and offline builder must agree. */
 /* Shared canonical forms: browser updater and offline builder must agree. */
 function xzsModel19() {
@@ -337,7 +337,7 @@ function xzsStorageInspector33() {
   function runtime(createModel) {
   'use strict';
   const M=createModel();
-  const NAME='新中市更新器', WB_MARK='【系统】世界书版本', UPDATER_MARK=36;
+  const NAME='新中市更新器', WB_MARK='【系统】世界书版本', UPDATER_MARK=37;
   const OLD_WORLD="新中市个人删减版（更新）", NEW_WORLD="新中市整合版（更新）";
   const CONFIG={connect:8000,idle:45000,total:600000,writeNotice:20000,readNotice:8000,readTimeout:60000,auto:8000};
   let host=window;
@@ -437,6 +437,52 @@ function xzsStorageInspector33() {
     if(expected!==undefined){const actual=await readPreset(name);if(M.stable(actual)!==M.stable(expected)&&M.stable(actual)!==M.stable(preset))throw Error('保存期间预设变化，请重新检查');}
     await presetPost('/api/presets/save',{name,preset:M.clone(preset),apiId:'openai'});
   }
+  async function readPresetSelection(){
+    const response=await presetPost('/api/settings/get',{});
+    const settings=typeof response.settings==='string'?JSON.parse(response.settings):response.settings;
+    if(!settings?.oai_settings)throw Error('无法核对酒馆保存的预设选择');
+    return settings.oai_settings.preset_settings_openai??null;
+  }
+  async function selectMigratedPreset(from,to,preset,portableKeys,s){
+    const manager=context().getPresetManager?.('openai');
+    const saved=await readPresetSelection();guard(s);
+    if(saved!==from&&saved!==to)return;
+    if(!manager?.getSelectedPresetName||!manager?.updateList)throw Error('酒馆缺少预设选择接口，已保留旧条目');
+    const current=manager.getSelectedPresetName();
+    if(current!==from&&current!==to)throw Error('页面预设选择已改变，请整页刷新后重试');
+    // The official export excludes API connections; apply only those portable keys.
+    const portable=Object.fromEntries(portableKeys.filter(key=>Object.hasOwn(preset,key)).map(key=>[key,M.clone(preset[key])]));
+    await writeChecked('保存迁移后的当前预设',()=>{
+      if(manager.getSelectedPresetName()===from)manager.updateList(to,portable);
+    },async()=>manager.getSelectedPresetName()===to&&await readPresetSelection()===to,s,{retries:1,polls:12,gap:500});
+  }
+  async function retireLegacyPreset(migration,preset,s){
+    const {from,to,before,portableKeys}=migration;
+    const current=await readPreset(from);guard(s);
+    if(current!==null&&M.stable(current)!==M.stable(before))throw Error('旧预设在备份后变化，已停止迁移');
+    if(await readPresetSelection()===from){
+      if(migration.selectedBefore!==from)throw Error('当前预设已改变，已保留旧条目');
+      await selectMigratedPreset(from,to,preset,portableKeys,s);
+    }
+    if(await readPresetSelection()===from||context().getPresetManager?.('openai')?.getSelectedPresetName?.()===from)
+      throw Error('旧预设仍是当前选择，已保留旧条目');
+    if(current!==null)await writeChecked('移除旧预设条目（已备份）',async()=>{
+      const visible=await readPreset(from);guard(s);
+      if(visible===null)return;
+      if(M.stable(visible)!==M.stable(before))throw Error('旧预设在迁移期间变化，已保留旧条目');
+      if(await readPresetSelection()===from||context().getPresetManager?.('openai')?.getSelectedPresetName?.()===from)
+        throw Error('旧预设再次被选中，已保留旧条目');
+      guard(s);
+      await presetPost('/api/presets/delete',{name:from,apiId:'openai'});
+    },async()=>await readPreset(from)===null,s,{retries:1,polls:3});
+  }
+  function checkPresetMigration(j){
+    const migration=j.presetMigration;
+    if(migration&&(migration.from!==LEGACY_PRESET_NAME||migration.to!==PRESET_NAME||!migration.before||
+      !Array.isArray(migration.portableKeys)||!j.plan.some(x=>x.descriptor.kind==='preset'&&x.descriptor.name===PRESET_NAME&&x.descriptor.replaces===LEGACY_PRESET_NAME)))
+      throw Error('预设迁移备份结构无效，已停止');
+    return migration;
+  }
   const presetVersionKey=name=>'preset-version:'+name;
   const presetRevision=d=>d.revision===undefined?d.sha256:d.revision;
   async function recordPresetVersion(d,source){
@@ -486,6 +532,8 @@ function xzsStorageInspector33() {
     const names=new Set(),files=Object.values(m.components);if(!files.length)throw Error('清单没有组件');
     for(const d of files){if(!['script','world','pack','regex','fields','preset'].includes(d.kind)||!/^assets\/[a-f0-9]{64}\/[\w.-]+$/.test(d.path)||!Number.isSafeInteger(d.bytes)||d.bytes<=0||d.bytes>50000000||!/^[a-f0-9]{64}$/.test(d.sha256)||!d.label||!d.contentHash)throw Error('清单组件格式错误');
       if(d.kind==='preset'&&(d.name!==(hasV2?PRESET_NAME:LEGACY_PRESET_NAME)||d.apiId!=='openai'||d.autoSelect!==false))throw Error('预设目标或默认启用策略无效');
+      if(d.kind==='preset'&&d.replaces!==undefined&&(d.name!==PRESET_NAME||d.replaces!==LEGACY_PRESET_NAME))
+        throw Error('预设迁移来源无效');
       if(d.kind==='preset'&&d.revision!==undefined&&(typeof d.revision!=='string'||!d.revision||d.revision.length>128))throw Error('预设组件版本无效');
       if(d.kind==='fields'&&d.fieldHashes){const keys=Object.keys(fieldLabels);if(Object.keys(d.fieldHashes).length!==keys.length||keys.some(k=>!/^[a-f0-9]{8}$/.test(d.fieldHashes[k])))throw Error('卡字段分项指纹格式错误');}
       if(d.path.split('/')[1]!==d.sha256)throw Error('清单文件地址与校验值不一致');
@@ -739,12 +787,18 @@ function xzsStorageInspector33() {
       status('done','本地更新器为第 '+minimumMark+' 版，已读到的云端更新器版本较旧。');return;
     }guard(s);
     if(Object.values(m.components).some(d=>d.kind==='fields')&&!M.fieldsReadable(c))throw Error('角色卡字段未完整读出，暂不判断开场白与描述需要更新。请等待卡片加载后重试');
-    const presetsBefore={},presetVersionsBefore={};
+    const presetsBefore={},presetVersionsBefore={},presetUpToDate={};
     const old=await storage('journal:'+name);
-    for(const d of Object.values(m.components).filter(d=>d.kind==='preset')){presetsBefore[d.name]=await readPreset(d.name);guard(s);await initializePresetVersion(d,presetsBefore[d.name],old);presetVersionsBefore[d.name]=await storage(presetVersionKey(d.name));guard(s);}
+    for(const d of Object.values(m.components).filter(d=>d.kind==='preset')){
+      presetsBefore[d.name]=await readPreset(d.name);guard(s);
+      await initializePresetVersion(d,presetsBefore[d.name],old);
+      presetVersionsBefore[d.name]=await storage(presetVersionKey(d.name));guard(s);
+      presetUpToDate[d.name]=await presetInstalled(d,presetsBefore[d.name]);guard(s);
+      if(d.replaces){presetsBefore[d.replaces]=await readPreset(d.replaces);guard(s);}
+    }
     let plan=[];
     for(const [key,d]of Object.entries(m.components)){
-      const present=d.kind==='world'?!!world&&matches(worldHash(world),d):d.kind==='preset'?await presetInstalled(d,presetsBefore[d.name]):installed(c,d);guard(s);
+      const present=d.kind==='world'?!!world&&matches(worldHash(world),d):d.kind==='preset'?presetUpToDate[d.name]&&(!d.replaces||presetsBefore[d.replaces]===null):installed(c,d);guard(s);
       if(!present)plan.push([key,d]);
     }
     // Older manifests lack per-field hashes. Verify their payload before classifying a difference.
@@ -786,7 +840,8 @@ function xzsStorageInspector33() {
     const resumePresetUpgrade=old?.state==='complete'&&old.release===m.release&&old.book===book&&plan.length===1&&
       plan[0][1].kind==='preset'&&plan[0][1].name===PRESET_NAME&&Array.isArray(old.plan)&&
       old.plan.some(x=>x.descriptor.kind==='script'&&x.descriptor.name===NAME&&x.descriptor.mark===UPDATER_MARK)&&
-      !old.plan.some(x=>x.descriptor.kind==='preset');
+      (!old.plan.some(x=>x.descriptor.kind==='preset')||(!old.presetMigration&&plan[0][1].replaces===LEGACY_PRESET_NAME&&
+        old.plan.some(x=>x.descriptor.kind==='preset'&&x.descriptor.name===PRESET_NAME&&x.descriptor.replaces===LEGACY_PRESET_NAME)));
     const resumeSavedWorld=old?.state==='world'&&old.release===m.release&&old.book===book&&old.plan.some(x=>x.descriptor.kind==='world');
     if(!plan.length){
       if(resumeSavedWorld&&world){await refreshWorldView(book,world,s);await bindSavedWorld(s,old);}
@@ -796,7 +851,8 @@ function xzsStorageInspector33() {
     }
     R.showPanel=true;panel();
     R.total=plan.reduce((n,[k,d])=>n+d.bytes,0);R.loaded=0;
-    const message='本次更新：\n'+plan.map(([k,d])=>d.label+(d.kind==='fields'?'（差异：'+M.fieldDiff(c,d.fieldHashes).map(k=>fieldLabels[k]).join('、')+'）':'')+' · '+mb(d.bytes)).join('\n')+(plan.some(([k,d])=>d.kind==='preset')?'\n专属预设仅安装/更新，不自动选择；原预设与连接保持当前选择。':'')+'\n总下载量：'+mb(R.total)+'\n将先保存备份，再逐项写入并验证。\n现在更新吗？';
+    const movingPreset=plan.find(([,d])=>d.kind==='preset'&&d.replaces&&presetsBefore[d.replaces]!==null)?.[1];
+    const message='本次更新：\n'+plan.map(([k,d])=>d.label+(d.kind==='fields'?'（差异：'+M.fieldDiff(c,d.fieldHashes).map(k=>fieldLabels[k]).join('、')+'）':'')+' · '+mb(d.bytes)).join('\n')+(movingPreset?'\n旧版专属预设会先备份，再迁移为 V2.0。原来选中旧版时会继续使用升级后的预设。':plan.some(([k,d])=>d.kind==='preset')?'\n专属预设仅安装或更新，保留当前选择。':'')+'\n总下载量：'+mb(R.total)+'\n将先保存备份，再逐项写入并验证。\n现在更新吗？';
     if(!resumeMigration&&!host.confirm(message)){status('cancelled','已取消更新，未写入。');return;}
     const files={};R.total=plan.reduce((n,[k,d])=>n+d.bytes,0);
     for(const [k,d]of plan){guard(s);const t=await download(d.path,d);status('verify','正在校验：'+d.label);validatePayload(d,t);files[k]=t;}
@@ -815,6 +871,12 @@ function xzsStorageInspector33() {
       j.beforePresets[d.name]=M.clone(presetsBefore[d.name]);
     }
     for(const [k,d]of plan)if(!j.plan.some(x=>x.key===k))j.plan.push({key:k,descriptor:d});
+    if(movingPreset&&!j.presetMigration){
+      j.presetMigration={from:movingPreset.replaces,to:movingPreset.name,before:M.clone(presetsBefore[movingPreset.replaces]),
+        selectedBefore:await readPresetSelection(),portableKeys:Object.keys(presetWrites[movingPreset.name].applied)};
+      guard(s);
+    }
+    const migration=checkPresetMigration(j);
     await storage('journal:'+name,j);const saved=await storage('journal:'+name);if(M.encode(saved)!==M.encode(j))throw Error('备份回读失败，已取消写入');
     const changed=await waitRead('核对下载期间角色卡',()=>readCard(name,s.avatar));if(M.encode(changed)!==M.encode(c))throw Error('下载期间角色卡已改变，已停止写入，请重新检查');guard(s);
     if(plan.some(([k,d])=>d.kind==='world')){const now=await readWorld(book);if(M.stable(now)!==M.stable(world))throw Error('下载期间世界书已改变，已停止写入，请重新检查');guard(s);}
@@ -834,8 +896,17 @@ function xzsStorageInspector33() {
     }
     for(const [presetName,write]of Object.entries(presetWrites)){
       j.state='presets';await storage('journal:'+name,j);
-      await writeChecked('保存专属预设（不切换）',()=>savePreset(presetName,write.applied,presetsBefore[presetName]),async()=>M.hash(await readPreset(presetName))===M.hash(write.applied),s);
-      await recordPresetVersion(write.descriptor,'installed-and-readback');
+      if(!presetUpToDate[presetName]){
+        await writeChecked('保存新版专属预设',()=>savePreset(presetName,write.applied,presetsBefore[presetName]),async()=>M.hash(await readPreset(presetName))===M.hash(write.applied),s);
+        await recordPresetVersion(write.descriptor,'installed-and-readback');
+      }
+      if(migration&&migration.to===presetName){
+        const current=await readPreset(presetName);guard(s);
+        if(!current)throw Error('新版预设未能回读，已保留旧条目');
+        if(M.stable(current)!==M.stable(presetUpToDate[presetName]?presetsBefore[presetName]:write.applied))
+          throw Error('新版预设在迁移期间变化，已保留旧条目');
+        await retireLegacyPreset(migration,current,s);
+      }
 
     }
     const cardPlan=plan.filter(([k,d])=>!['world','preset'].includes(d.kind));
@@ -852,12 +923,12 @@ function xzsStorageInspector33() {
     const failed=[];let world=null;
     for(const d of Object.values(m.components)){
       let ok;if(d.kind==='world'){world=await readWorld(book);ok=!!world&&worldHash(world)===d.contentHash;}
-      else if(d.kind==='preset')ok=await presetInstalled(d);else ok=installed(card,d);
+      else if(d.kind==='preset')ok=await presetInstalled(d)&&(!d.replaces||await readPreset(d.replaces)===null);else ok=installed(card,d);
       guard(s);if(!ok)failed.push(d.label);
     }
     if(failed.length)throw Error('以下组件尚未保存完整：'+failed.join('、')+'；已停止报告完成，请重试检查');
     const wb=world&&worldEntries(world).find(e=>e.comment===WB_MARK)?.content;
-    R.versionSummary='安装包版本：'+m.release+'\n卡片版本：'+card.version+'\n世界书构建：'+(wb||m.release)+'\n更新器：第'+Math.max(...M.scripts(card).filter(s=>s.name===NAME).map(s=>M.mark(s.content)))+'版'+(Object.values(m.components).some(d=>d.kind==='preset')?'\n专属预设：云端版本已登记（保持当前预设选择）':'');
+    R.versionSummary='安装包版本：'+m.release+'\n卡片版本：'+card.version+'\n世界书构建：'+(wb||m.release)+'\n更新器：第'+Math.max(...M.scripts(card).filter(s=>s.name===NAME).map(s=>M.mark(s.content)))+'版'+(Object.values(m.components).some(d=>d.kind==='preset')?'\n专属预设：云端版本已登记':'');
   }
 
   function check(manual=true){if(R.busy){R.showPanel=true;panel();return R.promise;}R.busy=true;R.cancelled=false;R.showPanel=manual;
@@ -873,9 +944,11 @@ function xzsStorageInspector33() {
   async function recoverWork(){try{
     R.refreshNotes=[];
     const {journal:j,scope:s}=await currentJournal();if(!host.confirm('恢复本角色卡最近一次更新前的组件和世界书？聊天消息不会被替换。'))return;
+    const migration=checkPresetMigration(j);
+    const reselect=!!migration&&migration.selectedBefore===migration.from;
     for(const item of j.plan.filter(x=>x.descriptor.kind==='preset')){
       if(!j.beforePresets||!Object.hasOwn(j.beforePresets,item.descriptor.name))throw Error('预设备份缺失，未恢复');
-      if(j.beforePresets[item.descriptor.name]===null&&context().getPresetManager?.('openai')?.getSelectedPresetName()===item.descriptor.name)throw Error('请先手动切换到其他预设，再恢复本次新增预设');
+      if(j.beforePresets[item.descriptor.name]===null&&context().getPresetManager?.('openai')?.getSelectedPresetName()===item.descriptor.name&&!(reselect&&migration.to===item.descriptor.name))throw Error('请先手动切换到其他预设，再恢复本次新增预设');
     }
     guard(s);j.state='restoring';await storage('journal:'+j.name,j);
     if(j.plan.some(x=>x.descriptor.kind==='world')&&j.beforeWorld){
@@ -893,8 +966,14 @@ function xzsStorageInspector33() {
         await refreshWorldView(j.book,persisted,s);
       }else await writeWorld('恢复世界书',j.book,j.beforeWorld,s);
     }
+    if(migration){
+      await writeChecked('恢复已备份的旧预设',()=>savePreset(migration.from,migration.before),async()=>M.stable(await readPreset(migration.from))===M.stable(migration.before),s);
+      if(reselect)await selectMigratedPreset(migration.to,migration.from,migration.before,migration.portableKeys,s);
+    }
     for(const item of j.plan.filter(x=>x.descriptor.kind==='preset')){
       const presetName=item.descriptor.name,before=j.beforePresets[presetName];
+      if(migration?.to===presetName&&before===null&&await readPresetSelection()===presetName)
+        throw Error('请先切换到其他预设，再恢复本次新增预设');
       await writeChecked('恢复专属预设备份',()=>before===null?presetPost('/api/presets/delete',{name:presetName,apiId:'openai'}):savePreset(presetName,before),async()=>M.stable(await readPreset(presetName))===M.stable(before),s);
       await storage('preset-base:'+presetName,j.beforePresetBases?.[presetName]||null);
       const versionBefore=j.beforePresetVersions?.[presetName];

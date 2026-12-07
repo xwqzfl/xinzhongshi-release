@@ -1,33 +1,33 @@
 {
   "schema": 2,
-  "release": "2026.12.7-20261207192541",
+  "release": "2026.12.7-20261207194618",
   "worldbookName": "新中市整合版（更新）",
   "worldbookNamePrefix": "新中市整合版",
-  "notes": "2026.12.7\n- 新中市专属预设升至 V2.0。正文使用简体中文；以流动第三人称跟进不同角色的行动，由现场变化自然收束。\n- 固定正文档默认 5000 字。平行世界默认开启，可选同期异地镜头；防抢话沿用咩咩规则，可独立开启。\n- 新装 V2.0 时，预设的模型适配默认 Gemini。实际 API 连接由酒馆设置决定。\n- 更新器升至第 36 版。第 35 版用户更新后整页刷新，再检查一次即可安装 V2.0；安装后可手动切换至新预设。\n\n2026.12.5\n- 加强具名配角的出场规则。已有角色子目的人物首次单独出场时，按视角和既有认知写出姓名。林宅按地点、职责、时段与当前分支安排具名女仆。\n- 将情侣飞行棋接入普通 NSFW 分流。明确开玩时按需取得既有规则，普通飞行棋、仅询问或拒玩时使用原有分流。\n- 将薇薇的 11 个完整音源加入小手机、共享歌单和剧情播放器，并接入甘城光辉游乐园的驻场歌单。区分薇薇现场演唱、原声翻唱参考、双人原声与钢琴曲。5 个短版已从对象存储移除。\n- 电视音乐节目实际播出收录曲目时可显示对应播放器。直播与回放依曲名和表演者选择录音，区分 B 小町团版和星野爱独唱版。\n",
+  "notes": "2026.12.7\n- 新中市专属预设升至 V2.0。正文使用简体中文；以流动第三人称跟进不同角色的行动，由现场变化自然收束。\n- 固定正文档默认 5000 字。平行世界默认开启，可选同期异地镜头；防抢话沿用咩咩规则，可独立开启。\n- 新装 V2.0 时，预设的模型适配默认 Gemini。实际 API 连接由酒馆设置决定。\n- 更新器升至第 36 版。第 35 版用户更新后整页刷新，再检查一次即可安装 V2.0；安装后可手动切换至新预设。\n- 修复 V2.0 与旧版并列安装。检测到 v0.1 时先备份再迁移为 V2.0；只有原来选中 v0.1，才继续使用升级后的预设。\n\n2026.12.5\n- 加强具名配角的出场规则。已有角色子目的人物首次单独出场时，按视角和既有认知写出姓名。林宅按地点、职责、时段与当前分支安排具名女仆。\n- 将情侣飞行棋接入普通 NSFW 分流。明确开玩时按需取得既有规则，普通飞行棋、仅询问或拒玩时使用原有分流。\n- 将薇薇的 11 个完整音源加入小手机、共享歌单和剧情播放器，并接入甘城光辉游乐园的驻场歌单。区分薇薇现场演唱、原声翻唱参考、双人原声与钢琴曲。5 个短版已从对象存储移除。\n- 电视音乐节目实际播出收录曲目时可显示对应播放器。直播与回放依曲名和表演者选择录音，区分 B 小町团版和星野爱独唱版。\n",
   "components": {
     "shell": {
       "label": "手机主脚本",
-      "bytes": 6813434,
-      "sha256": "3c4eb4ebb50107db42df4f71bc09e236a643fa55e5dabb78e91e279cdf815dec",
-      "path": "assets/3c4eb4ebb50107db42df4f71bc09e236a643fa55e5dabb78e91e279cdf815dec/shell.js",
+      "bytes": 6813584,
+      "sha256": "f310a2f5e9039ae6adda1f12e0ce6c584c3b5ee77894fbc65888a990b1c7e10f",
+      "path": "assets/f310a2f5e9039ae6adda1f12e0ce6c584c3b5ee77894fbc65888a990b1c7e10f/shell.js",
       "kind": "script",
       "name": "新中市通讯 · 验证版 1.0",
-      "contentHash": "0cce0989",
+      "contentHash": "ea8455da",
       "compatibleHashes": [
-        "0cce0989"
+        "ea8455da"
       ]
     },
     "updater": {
       "label": "更新器",
-      "bytes": 88359,
-      "sha256": "71fc9b02d8cd1e214ec107ebe72da2d538354f4780dbbeefa9e174f802e83b41",
-      "path": "assets/71fc9b02d8cd1e214ec107ebe72da2d538354f4780dbbeefa9e174f802e83b41/updater.js",
+      "bytes": 93821,
+      "sha256": "c8d42513c48a408f7a6158ebfb5b9f5ccf2d28228235f1bfb876fe24741811b2",
+      "path": "assets/c8d42513c48a408f7a6158ebfb5b9f5ccf2d28228235f1bfb876fe24741811b2/updater.js",
       "kind": "script",
       "name": "新中市更新器",
-      "contentHash": "26bc9de5",
-      "mark": 36,
+      "contentHash": "efe401fa",
+      "mark": 37,
       "compatibleHashes": [
-        "26bc9de5"
+        "efe401fa"
       ]
     },
     "song": {
@@ -48,12 +48,12 @@
     "world": {
       "label": "世界书",
       "bytes": 19287601,
-      "sha256": "dd5fabec71f2fbc43cc9cf989097cf90b352d01ec39f5a51dc19d437c9d9bf2c",
-      "path": "assets/dd5fabec71f2fbc43cc9cf989097cf90b352d01ec39f5a51dc19d437c9d9bf2c/worldbook.json",
+      "sha256": "81176f26b788e99fd691c75ad2143df466aa81d761028996a40d65be504604eb",
+      "path": "assets/81176f26b788e99fd691c75ad2143df466aa81d761028996a40d65be504604eb/worldbook.json",
       "kind": "world",
-      "contentHash": "dc31e8a8",
+      "contentHash": "163f8c13",
       "compatibleHashes": [
-        "dc31e8a8"
+        "163f8c13"
       ]
     },
     "fields": {
@@ -203,10 +203,11 @@
     "name": "新中市专属预设 V2.0",
     "apiId": "openai",
     "autoSelect": false,
-    "label": "新中市专属预设 V2.0（不自动选择）",
+    "label": "新中市专属预设 V2.0（迁移旧版）",
     "bytes": 342676,
     "sha256": "352ffa7bb8779c87ef774076593fc5b00ec1b536593a749962a33d3a743f6cd9",
     "contentHash": "618e46c3",
-    "path": "assets/352ffa7bb8779c87ef774076593fc5b00ec1b536593a749962a33d3a743f6cd9/preset.json"
+    "path": "assets/352ffa7bb8779c87ef774076593fc5b00ec1b536593a749962a33d3a743f6cd9/preset.json",
+    "replaces": "新中市专属预设 v0.1"
   }
 }
