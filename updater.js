@@ -1,4 +1,4 @@
-/*XZS_UPDATER:35*/
+/*XZS_UPDATER:36*/
 /* Shared canonical forms: browser updater and offline builder must agree. */
 /* Shared canonical forms: browser updater and offline builder must agree. */
 function xzsModel19() {
@@ -337,7 +337,7 @@ function xzsStorageInspector33() {
   function runtime(createModel) {
   'use strict';
   const M=createModel();
-  const NAME='新中市更新器', WB_MARK='【系统】世界书版本', UPDATER_MARK=35;
+  const NAME='新中市更新器', WB_MARK='【系统】世界书版本', UPDATER_MARK=36;
   const OLD_WORLD="新中市个人删减版（更新）", NEW_WORLD="新中市整合版（更新）";
   const CONFIG={connect:8000,idle:45000,total:600000,writeNotice:20000,readNotice:8000,readTimeout:60000,auto:8000};
   let host=window;
@@ -420,7 +420,8 @@ function xzsStorageInspector33() {
     if(best){R.goodSource=best.source;return best.text;}
     throw Error('所有可用更新源失败：'+(last||'本轮源均已失败')+'；可重试检查，重新探测更新源');
   }
-  const PRESET_NAME='新中市专属预设 v0.1';
+  const PRESET_NAME='新中市专属预设 V2.0';
+  const LEGACY_PRESET_NAME='新中市专属预设 v0.1';
   async function presetPost(endpoint,body){
     const headers=context().getRequestHeaders?.();if(!headers)throw Error('缺少酒馆原生请求接口，未写入预设');
     const response=await host.fetch(endpoint,{method:'POST',headers,body:JSON.stringify(body)});
@@ -471,10 +472,20 @@ function xzsStorageInspector33() {
   
 
   function manifest(text){
-    const m=JSON.parse(text);if(m.optionalComponents){if(Object.keys(m.optionalComponents).some(k=>k!=='preset')||m.components?.preset)throw Error('可选组件格式无效');m.components={...m.components,...m.optionalComponents};}if(m.schema!==2||!M.number(m.release)||!m.worldbookName||!m.worldbookNamePrefix||!m.components)throw Error('不支持的更新清单，已停止');
+    const m=JSON.parse(text);
+    if(m.schema!==2||!M.number(m.release)||!m.worldbookName||!m.worldbookNamePrefix||!m.components)throw Error('不支持的更新清单，已停止');
+    const hasV2=Object.hasOwn(m,'presetV2');
+    if(hasV2){
+      // Version 35 can install the new card and updater before this descriptor becomes visible.
+      if(Object.values(m.components).some(d=>d?.kind==='preset')||m.optionalComponents||m.presetV2?.kind!=='preset')throw Error('V2.0 预设组件格式无效');
+      m.components={...m.components,preset:m.presetV2};
+    }else if(m.optionalComponents){
+      if(Object.keys(m.optionalComponents).some(k=>k!=='preset')||m.components.preset)throw Error('可选组件格式无效');
+      m.components={...m.components,...m.optionalComponents};
+    }
     const names=new Set(),files=Object.values(m.components);if(!files.length)throw Error('清单没有组件');
     for(const d of files){if(!['script','world','pack','regex','fields','preset'].includes(d.kind)||!/^assets\/[a-f0-9]{64}\/[\w.-]+$/.test(d.path)||!Number.isSafeInteger(d.bytes)||d.bytes<=0||d.bytes>50000000||!/^[a-f0-9]{64}$/.test(d.sha256)||!d.label||!d.contentHash)throw Error('清单组件格式错误');
-      if(d.kind==='preset'&&(d.name!==PRESET_NAME||d.apiId!=='openai'||d.autoSelect!==false))throw Error('预设目标或默认启用策略无效');
+      if(d.kind==='preset'&&(d.name!==(hasV2?PRESET_NAME:LEGACY_PRESET_NAME)||d.apiId!=='openai'||d.autoSelect!==false))throw Error('预设目标或默认启用策略无效');
       if(d.kind==='preset'&&d.revision!==undefined&&(typeof d.revision!=='string'||!d.revision||d.revision.length>128))throw Error('预设组件版本无效');
       if(d.kind==='fields'&&d.fieldHashes){const keys=Object.keys(fieldLabels);if(Object.keys(d.fieldHashes).length!==keys.length||keys.some(k=>!/^[a-f0-9]{8}$/.test(d.fieldHashes[k])))throw Error('卡字段分项指纹格式错误');}
       if(d.path.split('/')[1]!==d.sha256)throw Error('清单文件地址与校验值不一致');
@@ -771,6 +782,11 @@ function xzsStorageInspector33() {
     const resumeMigration=old?.state==='complete'&&old.release===m.release&&plan.length===1&&plan[0][1].kind==='pack'&&
       old.plan?.some(x=>x.descriptor.sha256===plan[0][1].sha256)&&plan[0][1].items.some(i=>i.retired&&M.scripts(c).some(s=>s.name===i.name))&&
       plan[0][1].items.every(i=>{const hits=M.scripts(c).filter(s=>s.name===i.name);return (i.retired||hits.length>0)&&hits.every(s=>M.scriptHash(s.content)===i.contentHash)});
+    // Complete the second check using the first check's before-images.
+    const resumePresetUpgrade=old?.state==='complete'&&old.release===m.release&&old.book===book&&plan.length===1&&
+      plan[0][1].kind==='preset'&&plan[0][1].name===PRESET_NAME&&Array.isArray(old.plan)&&
+      old.plan.some(x=>x.descriptor.kind==='script'&&x.descriptor.name===NAME&&x.descriptor.mark===UPDATER_MARK)&&
+      !old.plan.some(x=>x.descriptor.kind==='preset');
     const resumeSavedWorld=old?.state==='world'&&old.release===m.release&&old.book===book&&old.plan.some(x=>x.descriptor.kind==='world');
     if(!plan.length){
       if(resumeSavedWorld&&world){await refreshWorldView(book,world,s);await bindSavedWorld(s,old);}
@@ -789,7 +805,7 @@ function xzsStorageInspector33() {
     for(const[key,d]of plan)if(d.kind==='preset')presetWrites[d.name]={applied:JSON.parse(files[key]),descriptor:d};
     // Persist full before-images once. Quota failure aborts before any host mutation.
     const resumeBookRename=old?.state==='complete'&&old.release===m.release&&old.book===book&&book===NEW_WORLD&&legacyBinding(b);
-    let j=resumeMigration||resumeBookRename||old&&old.state!=='complete'&&old.state!=='restored'&&old.state!=='superseded'?old:{state:'prepared',release:m.release,name,book,binding:b,beforeCard:M.clone(c),beforeWorld:world?M.clone(world):null,beforePresets:M.clone(presetsBefore),beforePresetVersions:M.clone(presetVersionsBefore),previousBackupKey:old?.archivedKey||old?.previousBackupKey||null,plan:plan.map(([k,d])=>({key:k,descriptor:d})),at:new Date().toISOString()};
+    let j=resumeMigration||resumeBookRename||resumePresetUpgrade||old&&old.state!=='complete'&&old.state!=='restored'&&old.state!=='superseded'?old:{state:'prepared',release:m.release,name,book,binding:b,beforeCard:M.clone(c),beforeWorld:world?M.clone(world):null,beforePresets:M.clone(presetsBefore),beforePresetVersions:M.clone(presetVersionsBefore),previousBackupKey:old?.archivedKey||old?.previousBackupKey||null,plan:plan.map(([k,d])=>({key:k,descriptor:d})),at:new Date().toISOString()};
     if(j.book!==book)throw Error('恢复记录的世界书目标不一致');
     j.beforePresets=j.beforePresets||{};
     j.beforePresetVersions=j.beforePresetVersions||{};

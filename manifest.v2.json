@@ -1,33 +1,33 @@
 {
   "schema": 2,
-  "release": "2026.12.5-20261205191033",
+  "release": "2026.12.7-20261207192541",
   "worldbookName": "新中市整合版（更新）",
   "worldbookNamePrefix": "新中市整合版",
-  "notes": "2026.12.5\n- 加强具名配角的出场规则。已有角色子目的人物首次单独出场时，按视角和既有认知写出姓名。林宅按地点、职责、时段与当前分支安排具名女仆。\n- 将情侣飞行棋接入普通 NSFW 分流。明确开玩时按需取得既有规则，普通飞行棋、仅询问或拒玩时使用原有分流。\n- 将薇薇的 11 个完整音源加入小手机、共享歌单和剧情播放器，并接入甘城光辉游乐园的驻场歌单。区分薇薇现场演唱、原声翻唱参考、双人原声与钢琴曲。5 个短版已从对象存储移除。\n- 电视音乐节目实际播出收录曲目时可显示对应播放器。直播与回放依曲名和表演者选择录音，区分 B 小町团版和星野爱独唱版。\n\n2026.12.2\n- 玩家已有同伴时，广场、街边等公共场所仍可遇见按自己行程活动的人。连续几场剧情中，单独描写或参与行动的配角至少八成取自已有角色子目；确无设定身份的临时岗位可用泛称。\n- 专属预设调整常规剧情收尾。同伴可以自行处理分内或已受托的事，剧情随动作和结果推进。只有确实需要玩家提供信息、同意或选择时才向玩家发问。\n",
+  "notes": "2026.12.7\n- 新中市专属预设升至 V2.0。正文使用简体中文；以流动第三人称跟进不同角色的行动，由现场变化自然收束。\n- 固定正文档默认 5000 字。平行世界默认开启，可选同期异地镜头；防抢话沿用咩咩规则，可独立开启。\n- 新装 V2.0 时，预设的模型适配默认 Gemini。实际 API 连接由酒馆设置决定。\n- 更新器升至第 36 版。第 35 版用户更新后整页刷新，再检查一次即可安装 V2.0；安装后可手动切换至新预设。\n\n2026.12.5\n- 加强具名配角的出场规则。已有角色子目的人物首次单独出场时，按视角和既有认知写出姓名。林宅按地点、职责、时段与当前分支安排具名女仆。\n- 将情侣飞行棋接入普通 NSFW 分流。明确开玩时按需取得既有规则，普通飞行棋、仅询问或拒玩时使用原有分流。\n- 将薇薇的 11 个完整音源加入小手机、共享歌单和剧情播放器，并接入甘城光辉游乐园的驻场歌单。区分薇薇现场演唱、原声翻唱参考、双人原声与钢琴曲。5 个短版已从对象存储移除。\n- 电视音乐节目实际播出收录曲目时可显示对应播放器。直播与回放依曲名和表演者选择录音，区分 B 小町团版和星野爱独唱版。\n",
   "components": {
     "shell": {
       "label": "手机主脚本",
-      "bytes": 6812865,
-      "sha256": "278fbe0d163436542a378ad179d98270fc5ad643f3879e050aae3120822f06ed",
-      "path": "assets/278fbe0d163436542a378ad179d98270fc5ad643f3879e050aae3120822f06ed/shell.js",
+      "bytes": 6813434,
+      "sha256": "3c4eb4ebb50107db42df4f71bc09e236a643fa55e5dabb78e91e279cdf815dec",
+      "path": "assets/3c4eb4ebb50107db42df4f71bc09e236a643fa55e5dabb78e91e279cdf815dec/shell.js",
       "kind": "script",
       "name": "新中市通讯 · 验证版 1.0",
-      "contentHash": "5a4097df",
+      "contentHash": "0cce0989",
       "compatibleHashes": [
-        "5a4097df"
+        "0cce0989"
       ]
     },
     "updater": {
       "label": "更新器",
-      "bytes": 87397,
-      "sha256": "1a32a7535f1f305ae176df1a1057531b7e22480a0c67a7fdf8eef691e3828537",
-      "path": "assets/1a32a7535f1f305ae176df1a1057531b7e22480a0c67a7fdf8eef691e3828537/updater.js",
+      "bytes": 88359,
+      "sha256": "71fc9b02d8cd1e214ec107ebe72da2d538354f4780dbbeefa9e174f802e83b41",
+      "path": "assets/71fc9b02d8cd1e214ec107ebe72da2d538354f4780dbbeefa9e174f802e83b41/updater.js",
       "kind": "script",
       "name": "新中市更新器",
-      "contentHash": "041f7045",
-      "mark": 35,
+      "contentHash": "26bc9de5",
+      "mark": 36,
       "compatibleHashes": [
-        "041f7045"
+        "26bc9de5"
       ]
     },
     "song": {
@@ -48,30 +48,30 @@
     "world": {
       "label": "世界书",
       "bytes": 19287601,
-      "sha256": "548072b8bb8836e17bdb1b4b378822d12cbdf08b368199bfd720e69f3f88dc65",
-      "path": "assets/548072b8bb8836e17bdb1b4b378822d12cbdf08b368199bfd720e69f3f88dc65/worldbook.json",
+      "sha256": "dd5fabec71f2fbc43cc9cf989097cf90b352d01ec39f5a51dc19d437c9d9bf2c",
+      "path": "assets/dd5fabec71f2fbc43cc9cf989097cf90b352d01ec39f5a51dc19d437c9d9bf2c/worldbook.json",
       "kind": "world",
-      "contentHash": "4e0839d3",
+      "contentHash": "dc31e8a8",
       "compatibleHashes": [
-        "4e0839d3"
+        "dc31e8a8"
       ]
     },
     "fields": {
       "label": "开场白与描述",
       "bytes": 852793,
-      "sha256": "d4e034fac5b1edfb6aec45bbb1e9a8d00e302cccf1f33e9f32366698f67bb307",
-      "path": "assets/d4e034fac5b1edfb6aec45bbb1e9a8d00e302cccf1f33e9f32366698f67bb307/cardfields.json",
+      "sha256": "00f2e8f6307d171d764350c3926b1d00d5d5de5382a0903105cc6621d4fb6806",
+      "path": "assets/00f2e8f6307d171d764350c3926b1d00d5d5de5382a0903105cc6621d4fb6806/cardfields.json",
       "kind": "fields",
-      "contentHash": "2bb03f90",
+      "contentHash": "5341bf54",
       "fieldHashes": {
-        "version": "a8edb4ed",
-        "first_messages": "9b37d94e",
+        "version": "18e8550f",
+        "first_messages": "ef6e5d94",
         "creator": "806ccad4",
         "creator_notes": "b005410d",
         "description": "ffcaaa85"
       },
       "compatibleHashes": [
-        "2bb03f90"
+        "5341bf54"
       ]
     },
     "managed": {
@@ -198,17 +198,15 @@
       ]
     }
   },
-  "optionalComponents": {
-    "preset": {
-      "kind": "preset",
-      "name": "新中市专属预设 v0.1",
-      "apiId": "openai",
-      "autoSelect": false,
-      "label": "专属预设（不自动选择）",
-      "bytes": 338250,
-      "sha256": "5546837c6734f3886e1aa3e8e7fc360d96052b6bfd94daaceeb6d537fb02e86a",
-      "contentHash": "ca6bff4e",
-      "path": "assets/5546837c6734f3886e1aa3e8e7fc360d96052b6bfd94daaceeb6d537fb02e86a/preset.json"
-    }
+  "presetV2": {
+    "kind": "preset",
+    "name": "新中市专属预设 V2.0",
+    "apiId": "openai",
+    "autoSelect": false,
+    "label": "新中市专属预设 V2.0（不自动选择）",
+    "bytes": 342676,
+    "sha256": "352ffa7bb8779c87ef774076593fc5b00ec1b536593a749962a33d3a743f6cd9",
+    "contentHash": "618e46c3",
+    "path": "assets/352ffa7bb8779c87ef774076593fc5b00ec1b536593a749962a33d3a743f6cd9/preset.json"
   }
 }
