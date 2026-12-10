@@ -1,4 +1,4 @@
-/*XZS_UPDATER:37*/
+/*XZS_UPDATER:38*/
 /* Shared canonical forms: browser updater and offline builder must agree. */
 /* Shared canonical forms: browser updater and offline builder must agree. */
 function xzsModel19() {
@@ -337,7 +337,7 @@ function xzsStorageInspector33() {
   function runtime(createModel) {
   'use strict';
   const M=createModel();
-  const NAME='新中市更新器', WB_MARK='【系统】世界书版本', UPDATER_MARK=37;
+  const NAME='新中市更新器', WB_MARK='【系统】世界书版本', UPDATER_MARK=38;
   const OLD_WORLD="新中市个人删减版（更新）", NEW_WORLD="新中市整合版（更新）";
   const CONFIG={connect:8000,idle:45000,total:600000,writeNotice:20000,readNotice:8000,readTimeout:60000,auto:8000};
   let host=window;
@@ -422,6 +422,10 @@ function xzsStorageInspector33() {
   }
   const PRESET_NAME='新中市专属预设 V2.0';
   const LEGACY_PRESET_NAME='新中市专属预设 v0.1';
+  const PRESET_V21_NAME='新中市专属预设 V2.1';
+  function validPresetMigration(from,to){
+    return to===PRESET_V21_NAME ? from===PRESET_NAME||from===LEGACY_PRESET_NAME : to===PRESET_NAME&&from===LEGACY_PRESET_NAME;
+  }
   async function presetPost(endpoint,body){
     const headers=context().getRequestHeaders?.();if(!headers)throw Error('缺少酒馆原生请求接口，未写入预设');
     const response=await host.fetch(endpoint,{method:'POST',headers,body:JSON.stringify(body)});
@@ -478,8 +482,8 @@ function xzsStorageInspector33() {
   }
   function checkPresetMigration(j){
     const migration=j.presetMigration;
-    if(migration&&(migration.from!==LEGACY_PRESET_NAME||migration.to!==PRESET_NAME||!migration.before||
-      !Array.isArray(migration.portableKeys)||!j.plan.some(x=>x.descriptor.kind==='preset'&&x.descriptor.name===PRESET_NAME&&x.descriptor.replaces===LEGACY_PRESET_NAME)))
+    if(migration&&(!validPresetMigration(migration.from,migration.to)||!migration.before||
+      !Array.isArray(migration.portableKeys)||!j.plan.some(x=>x.descriptor.kind==='preset'&&x.descriptor.name===migration.to&&x.descriptor.replaces===migration.from)))
       throw Error('预设迁移备份结构无效，已停止');
     return migration;
   }
@@ -495,7 +499,7 @@ function xzsStorageInspector33() {
     const recorded=await storage(presetVersionKey(d.name));
     const completed=journal?.state==='complete'&&journal.plan?.find(x=>x.descriptor?.kind==='preset'&&x.descriptor.name===d.name&&presetRevision(x.descriptor)===presetRevision(d));
     if(completed&&(!recorded||!recorded.recordedAt||Date.parse(journal.at)>recorded.recordedAt)){await recordPresetVersion(d,'previous-install');return;}
-    if(recorded)return;
+    if(recorded&&recorded.source!=='first-seen-cloud')return;
     // An interrupted preset install still needs to finish before recording its target.
     if(journal&&!['complete','restored','superseded'].includes(journal.state)&&journal.plan?.some(x=>x.descriptor?.kind==='preset'&&x.descriptor.name===d.name))return;
     const seen=new Set();let previous=journal;
@@ -504,15 +508,15 @@ function xzsStorageInspector33() {
       if(installed){await recordPresetVersion(installed,'previous-install');return;}
       const key=previous.previousBackupKey;if(!key||seen.has(key))break;seen.add(key);previous=await storage(key);
     }
-    // Existing presets without an older version receipt start observing this cloud
-    // revision. Local option values and script content are never compared.
-    await recordPresetVersion(d,'first-seen-cloud');
+    // A missing or assumed receipt does not prove this version was installed.
+    // Recognize an exact manual import; otherwise use the normal backup and update.
+    if(M.hash(actual)===d.contentHash)await recordPresetVersion(d,'verified-local-content');
   }
   async function presetInstalled(d,actual){
     if(actual===undefined)actual=await readPreset(d.name);
     if(!actual)return false;
     const installed=await storage(presetVersionKey(d.name));
-    return !!installed&&installed.revision===presetRevision(d);
+    return !!installed&&installed.source!=='first-seen-cloud'&&installed.revision===presetRevision(d);
   }
   // Official managed components replace the previous release after a verified backup.
   
@@ -521,7 +525,12 @@ function xzsStorageInspector33() {
     const m=JSON.parse(text);
     if(m.schema!==2||!M.number(m.release)||!m.worldbookName||!m.worldbookNamePrefix||!m.components)throw Error('不支持的更新清单，已停止');
     const hasV2=Object.hasOwn(m,'presetV2');
-    if(hasV2){
+    const hasV21=Object.hasOwn(m,'presetV21');
+    if(hasV21){
+      // Older updaters ignore this descriptor and can install the new updater first.
+      if(hasV2||Object.values(m.components).some(d=>d?.kind==='preset')||m.optionalComponents||m.presetV21?.kind!=='preset')throw Error('V2.1 预设组件格式无效');
+      m.components={...m.components,preset:m.presetV21};
+    }else if(hasV2){
       // Version 35 can install the new card and updater before this descriptor becomes visible.
       if(Object.values(m.components).some(d=>d?.kind==='preset')||m.optionalComponents||m.presetV2?.kind!=='preset')throw Error('V2.0 预设组件格式无效');
       m.components={...m.components,preset:m.presetV2};
@@ -531,8 +540,8 @@ function xzsStorageInspector33() {
     }
     const names=new Set(),files=Object.values(m.components);if(!files.length)throw Error('清单没有组件');
     for(const d of files){if(!['script','world','pack','regex','fields','preset'].includes(d.kind)||!/^assets\/[a-f0-9]{64}\/[\w.-]+$/.test(d.path)||!Number.isSafeInteger(d.bytes)||d.bytes<=0||d.bytes>50000000||!/^[a-f0-9]{64}$/.test(d.sha256)||!d.label||!d.contentHash)throw Error('清单组件格式错误');
-      if(d.kind==='preset'&&(d.name!==(hasV2?PRESET_NAME:LEGACY_PRESET_NAME)||d.apiId!=='openai'||d.autoSelect!==false))throw Error('预设目标或默认启用策略无效');
-      if(d.kind==='preset'&&d.replaces!==undefined&&(d.name!==PRESET_NAME||d.replaces!==LEGACY_PRESET_NAME))
+      if(d.kind==='preset'&&(d.name!==(hasV21?PRESET_V21_NAME:hasV2?PRESET_NAME:LEGACY_PRESET_NAME)||d.apiId!=='openai'||d.autoSelect!==false))throw Error('预设目标或默认启用策略无效');
+      if(d.kind==='preset'&&d.replaces!==undefined&&(!validPresetMigration(d.replaces,d.name)||(hasV21&&d.replaces!==PRESET_NAME)))
         throw Error('预设迁移来源无效');
       if(d.kind==='preset'&&d.revision!==undefined&&(typeof d.revision!=='string'||!d.revision||d.revision.length>128))throw Error('预设组件版本无效');
       if(d.kind==='fields'&&d.fieldHashes){const keys=Object.keys(fieldLabels);if(Object.keys(d.fieldHashes).length!==keys.length||keys.some(k=>!/^[a-f0-9]{8}$/.test(d.fieldHashes[k])))throw Error('卡字段分项指纹格式错误');}
@@ -794,7 +803,14 @@ function xzsStorageInspector33() {
       await initializePresetVersion(d,presetsBefore[d.name],old);
       presetVersionsBefore[d.name]=await storage(presetVersionKey(d.name));guard(s);
       presetUpToDate[d.name]=await presetInstalled(d,presetsBefore[d.name]);guard(s);
-      if(d.replaces){presetsBefore[d.replaces]=await readPreset(d.replaces);guard(s);}
+      if(d.replaces){
+        presetsBefore[d.replaces]=await readPreset(d.replaces);guard(s);
+        if(d.name===PRESET_V21_NAME&&presetsBefore[d.replaces]===null){
+          const legacy=await readPreset(LEGACY_PRESET_NAME);guard(s);
+          const resumedLegacy=old?.release===m.release&&old.presetMigration?.from===LEGACY_PRESET_NAME;
+          if(legacy!==null||resumedLegacy){d.replaces=LEGACY_PRESET_NAME;presetsBefore[d.replaces]=legacy;}
+        }
+      }
     }
     let plan=[];
     for(const [key,d]of Object.entries(m.components)){
@@ -838,7 +854,7 @@ function xzsStorageInspector33() {
       plan[0][1].items.every(i=>{const hits=M.scripts(c).filter(s=>s.name===i.name);return (i.retired||hits.length>0)&&hits.every(s=>M.scriptHash(s.content)===i.contentHash)});
     // Complete the second check using the first check's before-images.
     const resumePresetUpgrade=old?.state==='complete'&&old.release===m.release&&old.book===book&&plan.length===1&&
-      plan[0][1].kind==='preset'&&plan[0][1].name===PRESET_NAME&&Array.isArray(old.plan)&&
+      plan[0][1].kind==='preset'&&[PRESET_NAME,PRESET_V21_NAME].includes(plan[0][1].name)&&Array.isArray(old.plan)&&
       old.plan.some(x=>x.descriptor.kind==='script'&&x.descriptor.name===NAME&&x.descriptor.mark===UPDATER_MARK)&&
       (!old.plan.some(x=>x.descriptor.kind==='preset')||(!old.presetMigration&&plan[0][1].replaces===LEGACY_PRESET_NAME&&
         old.plan.some(x=>x.descriptor.kind==='preset'&&x.descriptor.name===PRESET_NAME&&x.descriptor.replaces===LEGACY_PRESET_NAME)));
@@ -852,7 +868,7 @@ function xzsStorageInspector33() {
     R.showPanel=true;panel();
     R.total=plan.reduce((n,[k,d])=>n+d.bytes,0);R.loaded=0;
     const movingPreset=plan.find(([,d])=>d.kind==='preset'&&d.replaces&&presetsBefore[d.replaces]!==null)?.[1];
-    const message='本次更新：\n'+plan.map(([k,d])=>d.label+(d.kind==='fields'?'（差异：'+M.fieldDiff(c,d.fieldHashes).map(k=>fieldLabels[k]).join('、')+'）':'')+' · '+mb(d.bytes)).join('\n')+(movingPreset?'\n旧版专属预设会先备份，再迁移为 V2.0。原来选中旧版时会继续使用升级后的预设。':plan.some(([k,d])=>d.kind==='preset')?'\n专属预设仅安装或更新，保留当前选择。':'')+'\n总下载量：'+mb(R.total)+'\n将先保存备份，再逐项写入并验证。\n现在更新吗？';
+    const message='本次更新：\n'+plan.map(([k,d])=>d.label+(d.kind==='fields'?'（差异：'+M.fieldDiff(c,d.fieldHashes).map(k=>fieldLabels[k]).join('、')+'）':'')+' · '+mb(d.bytes)).join('\n')+(movingPreset?'\n旧版专属预设会先备份，再迁移为「'+movingPreset.name+'」。原来选中旧版时会继续使用升级后的预设。':plan.some(([k,d])=>d.kind==='preset')?'\n专属预设仅安装或更新，保留当前选择。':'')+'\n总下载量：'+mb(R.total)+'\n将先保存备份，再逐项写入并验证。\n现在更新吗？';
     if(!resumeMigration&&!host.confirm(message)){status('cancelled','已取消更新，未写入。');return;}
     const files={};R.total=plan.reduce((n,[k,d])=>n+d.bytes,0);
     for(const [k,d]of plan){guard(s);const t=await download(d.path,d);status('verify','正在校验：'+d.label);validatePayload(d,t);files[k]=t;}
