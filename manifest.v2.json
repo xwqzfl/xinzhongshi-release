@@ -1,20 +1,20 @@
 {
   "schema": 2,
-  "release": "2026.12.11-20261211212231",
+  "release": "2026.12.12-20261212010848",
   "worldbookName": "新中市整合版（更新）",
   "worldbookNamePrefix": "新中市整合版",
-  "notes": "2026.12.11\n- LOVE 女团 11 名成员作为演艺特招生进入新中市大学部，按年龄分配大一至大四，同步人物档案、各年级与小手机名册。\n- 神奇日记到最后可兑现日优先兑现；跳过期限须补叙原窗口内实际结果，缺少有效兑现记录持续待补。\n- 神奇日记到时在正文以限定范围的上帝视角演出。单人事件聚焦相关人物，集体事件聚焦整个群体。即使玩家没有接触对方，场外经过也会进入正文。\n- 日记按已演出的段落确认兑现。玩家亲历时同一幕只演一次，跳时按原窗口补写。后续续写承接事件结果，已完成的经过按需回顾。\n- 神奇日记的异地镜头用纯分隔线与其他场景分开。\n- 每条回复最多呈现三段神奇日记异地镜头，按执行期限优先，同期限按写入顺序。集体事件计一段，玩家亲历直接写入主场景。超出名额的事件继续待兑现，后续按原时刻或原日期窗口补写。\n\n2026.12.10\n- 扩展 V2.0 预设的平行世界视角。开启后可跟随未与玩家角色接触的人物，展现他们在同一时间线上的独立行动。\n- LINE 新发消息可在常规续写中带出收件人视角。神奇日记异地兑现时，由日记镜头展示相关人物的行动和结果。\n- 扩展平行世界视角。开启后可跟随未与玩家角色接触的人物，展现他们在同一时间线上的独立行动。\n- 专属预设升级到 V2.1。第 38 版更新器修复缺少版本记录时误报已更新的问题，旧版预设会先备份再迁移。\n",
+  "notes": "2026.12.12\n- 神奇日记与 V2.1 预设使用同一套正文兑现格式。到时优先写日记指定的人物或群体，远期条目不提前带出异地镜头，原有三段上限和排队规则继续生效。\n- 普通续写可按未接触人物自己的日程选取一个异地镜头，也可以没有。日记镜头单独安排，普通场外内容不能顶替条目兑现。\n\n2026.12.11\n- LOVE 女团 11 名成员作为演艺特招生进入新中市大学部，按年龄分配大一至大四，同步人物档案、各年级与小手机名册。\n- 神奇日记到最后可兑现日优先兑现；跳过期限须补叙原窗口内实际结果，缺少有效兑现记录持续待补。\n- 神奇日记到时在正文以限定范围的上帝视角演出。单人事件聚焦相关人物，集体事件聚焦整个群体。即使玩家没有接触对方，场外经过也会进入正文。\n- 日记按已演出的段落确认兑现。玩家亲历时同一幕只演一次，跳时按原窗口补写。后续续写承接事件结果，已完成的经过按需回顾。\n- 神奇日记的异地镜头用纯分隔线与其他场景分开。\n- 每条回复最多呈现三段神奇日记异地镜头，按执行期限优先，同期限按写入顺序。集体事件计一段，玩家亲历直接写入主场景。超出名额的事件继续待兑现，后续按原时刻或原日期窗口补写。\n",
   "components": {
     "shell": {
       "label": "手机主脚本",
-      "bytes": 6864554,
-      "sha256": "1bdad4c36dc3122afbdbd5f7ca76df703d55622c591f839830e237c19faadd80",
-      "path": "assets/1bdad4c36dc3122afbdbd5f7ca76df703d55622c591f839830e237c19faadd80/shell.js",
+      "bytes": 6864619,
+      "sha256": "b05cab10d8f0788a417e0f448fa25c75b8f5fbd7116a92ecdcd367aa19c5085e",
+      "path": "assets/b05cab10d8f0788a417e0f448fa25c75b8f5fbd7116a92ecdcd367aa19c5085e/shell.js",
       "kind": "script",
       "name": "新中市通讯 · 验证版 1.0",
-      "contentHash": "4bafffd7",
+      "contentHash": "ed109fca",
       "compatibleHashes": [
-        "4bafffd7"
+        "ed109fca"
       ]
     },
     "updater": {
@@ -48,30 +48,30 @@
     "world": {
       "label": "世界书",
       "bytes": 19292606,
-      "sha256": "c05d3385d8c869e1c249e2bf6e4291a50da4514806e69b0b90ded52a56f514f3",
-      "path": "assets/c05d3385d8c869e1c249e2bf6e4291a50da4514806e69b0b90ded52a56f514f3/worldbook.json",
+      "sha256": "cd14443124de2147cba25ca6a58713fb533f2711c9992cbfa8f9ed060e9e573f",
+      "path": "assets/cd14443124de2147cba25ca6a58713fb533f2711c9992cbfa8f9ed060e9e573f/worldbook.json",
       "kind": "world",
-      "contentHash": "65b75f0c",
+      "contentHash": "30f59490",
       "compatibleHashes": [
-        "65b75f0c"
+        "30f59490"
       ]
     },
     "fields": {
       "label": "开场白与描述",
       "bytes": 852795,
-      "sha256": "e811d0f312ad3ad3041846e29503d6b5d076d890af3a05649480625725b44a75",
-      "path": "assets/e811d0f312ad3ad3041846e29503d6b5d076d890af3a05649480625725b44a75/cardfields.json",
+      "sha256": "b02e382aff71f43901463d0400e704f75d7f709f11d144d2c9df38111274615b",
+      "path": "assets/b02e382aff71f43901463d0400e704f75d7f709f11d144d2c9df38111274615b/cardfields.json",
       "kind": "fields",
-      "contentHash": "bc56a118",
+      "contentHash": "1cf51240",
       "fieldHashes": {
-        "version": "ef69bee6",
-        "first_messages": "b8ef5565",
+        "version": "a17192e1",
+        "first_messages": "a451c514",
         "creator": "806ccad4",
         "creator_notes": "b005410d",
         "description": "ffcaaa85"
       },
       "compatibleHashes": [
-        "bc56a118"
+        "1cf51240"
       ]
     },
     "managed": {
@@ -204,10 +204,10 @@
     "apiId": "openai",
     "autoSelect": false,
     "label": "新中市专属预设 V2.1（迁移旧版）",
-    "bytes": 345550,
-    "sha256": "d787f81c12093ed219921c4741102ff40a602b72b340f18225266e97eff3424e",
-    "contentHash": "54492df4",
-    "path": "assets/d787f81c12093ed219921c4741102ff40a602b72b340f18225266e97eff3424e/preset.json",
+    "bytes": 345282,
+    "sha256": "d96cffa853a5abdc1b0ef9e3e8653af6beba73ba22b77d8acc30c0ebe61ab1ae",
+    "contentHash": "f0b27d32",
+    "path": "assets/d96cffa853a5abdc1b0ef9e3e8653af6beba73ba22b77d8acc30c0ebe61ab1ae/preset.json",
     "replaces": "新中市专属预设 V2.0"
   }
 }
