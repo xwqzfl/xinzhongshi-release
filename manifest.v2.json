@@ -1,20 +1,20 @@
 {
   "schema": 2,
-  "release": "2026.12.12-20261212010848",
+  "release": "2026.12.13-20261213234656",
   "worldbookName": "新中市整合版（更新）",
   "worldbookNamePrefix": "新中市整合版",
-  "notes": "2026.12.12\n- 神奇日记与 V2.1 预设使用同一套正文兑现格式。到时优先写日记指定的人物或群体，远期条目不提前带出异地镜头，原有三段上限和排队规则继续生效。\n- 普通续写可按未接触人物自己的日程选取一个异地镜头，也可以没有。日记镜头单独安排，普通场外内容不能顶替条目兑现。\n\n2026.12.11\n- LOVE 女团 11 名成员作为演艺特招生进入新中市大学部，按年龄分配大一至大四，同步人物档案、各年级与小手机名册。\n- 神奇日记到最后可兑现日优先兑现；跳过期限须补叙原窗口内实际结果，缺少有效兑现记录持续待补。\n- 神奇日记到时在正文以限定范围的上帝视角演出。单人事件聚焦相关人物，集体事件聚焦整个群体。即使玩家没有接触对方，场外经过也会进入正文。\n- 日记按已演出的段落确认兑现。玩家亲历时同一幕只演一次，跳时按原窗口补写。后续续写承接事件结果，已完成的经过按需回顾。\n- 神奇日记的异地镜头用纯分隔线与其他场景分开。\n- 每条回复最多呈现三段神奇日记异地镜头，按执行期限优先，同期限按写入顺序。集体事件计一段，玩家亲历直接写入主场景。超出名额的事件继续待兑现，后续按原时刻或原日期窗口补写。\n",
+  "notes": "2026.12.13\n- 照井有栖和林雪乃是好友。有栖偶尔会来侍奉部找雪乃喝茶聊天。补充了两人与侍奉部、学生会伙伴相处的往事。\n- CRYCHIC 五人初三时组队，现同读高一H班。补充了五人的生日和开学年龄，按团名或常用称呼可查。丰川祥子的班级与小手机学籍已同步。\n\n2026.12.12\n- 神奇日记与 V2.1 预设使用同一套正文兑现格式。到时优先写日记指定的人物或群体，远期条目不提前带出异地镜头，原有三段上限和排队规则继续生效。\n- 普通续写可按未接触人物自己的日程选取一个异地镜头，也可以没有。日记镜头单独安排，普通场外内容不能顶替条目兑现。\n",
   "components": {
     "shell": {
       "label": "手机主脚本",
-      "bytes": 6864619,
-      "sha256": "b05cab10d8f0788a417e0f448fa25c75b8f5fbd7116a92ecdcd367aa19c5085e",
-      "path": "assets/b05cab10d8f0788a417e0f448fa25c75b8f5fbd7116a92ecdcd367aa19c5085e/shell.js",
+      "bytes": 6864993,
+      "sha256": "38f68d4d954ab8baa4d420e8b5c5f827f818f830a87be6a57cfbd21eefba76fb",
+      "path": "assets/38f68d4d954ab8baa4d420e8b5c5f827f818f830a87be6a57cfbd21eefba76fb/shell.js",
       "kind": "script",
       "name": "新中市通讯 · 验证版 1.0",
-      "contentHash": "ed109fca",
+      "contentHash": "9afcfe8b",
       "compatibleHashes": [
-        "ed109fca"
+        "9afcfe8b"
       ]
     },
     "updater": {
@@ -47,31 +47,31 @@
     },
     "world": {
       "label": "世界书",
-      "bytes": 19292606,
-      "sha256": "cd14443124de2147cba25ca6a58713fb533f2711c9992cbfa8f9ed060e9e573f",
-      "path": "assets/cd14443124de2147cba25ca6a58713fb533f2711c9992cbfa8f9ed060e9e573f/worldbook.json",
+      "bytes": 19298484,
+      "sha256": "3fbf2ffa7f48acbe6eb886914cb8c26875418a02465d0f86e91fbf69bed739c5",
+      "path": "assets/3fbf2ffa7f48acbe6eb886914cb8c26875418a02465d0f86e91fbf69bed739c5/worldbook.json",
       "kind": "world",
-      "contentHash": "30f59490",
+      "contentHash": "029dff83",
       "compatibleHashes": [
-        "30f59490"
+        "029dff83"
       ]
     },
     "fields": {
       "label": "开场白与描述",
       "bytes": 852795,
-      "sha256": "b02e382aff71f43901463d0400e704f75d7f709f11d144d2c9df38111274615b",
-      "path": "assets/b02e382aff71f43901463d0400e704f75d7f709f11d144d2c9df38111274615b/cardfields.json",
+      "sha256": "99e082d273ece4036cff65132adf1c70b3c19010661bf68f2269600fbc1c3d9d",
+      "path": "assets/99e082d273ece4036cff65132adf1c70b3c19010661bf68f2269600fbc1c3d9d/cardfields.json",
       "kind": "fields",
-      "contentHash": "1cf51240",
+      "contentHash": "1e59db34",
       "fieldHashes": {
-        "version": "a17192e1",
-        "first_messages": "a451c514",
+        "version": "776f122c",
+        "first_messages": "f308e873",
         "creator": "806ccad4",
         "creator_notes": "b005410d",
         "description": "ffcaaa85"
       },
       "compatibleHashes": [
-        "1cf51240"
+        "1e59db34"
       ]
     },
     "managed": {
