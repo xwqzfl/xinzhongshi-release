@@ -1,20 +1,20 @@
 {
   "schema": 2,
-  "release": "2026.12.23-20261223001046",
+  "release": "2026.12.24-20261224023459",
   "worldbookName": "新中市整合版（更新）",
   "worldbookNamePrefix": "新中市整合版",
-  "notes": "2026.12.23\n- X站支持小手机看播、按钮开播和酒馆正文共同直播。精简直播提示，修复推荐刷新、主播状态、分段回复和开播结果判断。正文下播后可在原页结算或重试，玩家分成仍为 50%。\n- 看播时可以申请连麦，角色也能在正文发起。单台接入嘉宾，双台合并带来源的弹幕，按接通后的新增热度 PK，礼物归所选频道。\n- 平行世界跟随当前主视角。切换角色后可以直接续写该角色，不必补写手机主人的近况，手机绑定和资产归属保持不变。\n- 修复听心按摩正文面板，显示实际画面、体感画面、状态、疲劳、道具和五行体感，兼容旧格式。\n\n2026.12.21\n- 通常续写会把刚开始的持续活动留在进行中。比如说去健身房冲澡，期间可以穿插他人的故事，结尾仍在淋浴房。明确写了洗完离开时，才接到离场。\n- 本轮叙事选“只扩写本轮”时，写到你给出的最后一句话或动作就停。“随步而行”会再接一个直接回应。两者都不强求写满固定字数，只用于下一次手动发送。\n- 用户偏好里的明确限制优先于默认叙事习惯。开启咩咩防抢话后，仍会写出你给出的台词和动作，留给你决定如何回应。\n- 亲密场景中，玩家角色的关键身体反应由玩家本人决定。仅表达接近某个状态时，剧情会停在这个阶段。三种叙事模式和防抢话开关的两种状态都适用。\n",
+  "notes": "2026.12.24\n- 重做小手机直播推荐页。文字模型返回直播间资料，由小手机排版推荐卡片，兼容旧格式，无需生图。\n- 修复正文里角色单独开播时只显示文字的问题。玩家和角色独播都能显示直播界面，调整玩家直播页布局，减少上下滑动。\n- 修复手机键盘弹出或收起时小手机面板跟着跳动，以及抗截断浮窗自行下移的问题。\n- 减少长聊天在生成、回复结束和切换回复时的重复计算。保留全部楼层，打开剧情页时再计算各入口未出现的原因。\n\n2026.12.23\n- X站支持小手机看播、按钮开播和酒馆正文共同直播。精简直播提示，修复推荐刷新、主播状态、分段回复和开播结果判断。正文下播后可在原页结算或重试，玩家分成仍为 50%。\n- 看播时可以申请连麦，角色也能在正文发起。单台接入嘉宾，双台合并带来源的弹幕，按接通后的新增热度 PK，礼物归所选频道。\n- 平行世界跟随当前主视角。切换角色后可以直接续写该角色，不必补写手机主人的近况，手机绑定和资产归属保持不变。\n- 修复听心按摩正文面板，显示实际画面、体感画面、状态、疲劳、道具和五行体感，兼容旧格式。\n",
   "components": {
     "shell": {
       "label": "手机主脚本",
-      "bytes": 6756640,
-      "sha256": "50613c1bdd3fff25576ac5f081c6776f9d66c54dd964e594b0fe5a3eed766214",
-      "path": "assets/50613c1bdd3fff25576ac5f081c6776f9d66c54dd964e594b0fe5a3eed766214/shell.js",
+      "bytes": 6766899,
+      "sha256": "2d2798598a960e9d0a371971073a22fa8d22430ad658db0756ecbe59699c1d3d",
+      "path": "assets/2d2798598a960e9d0a371971073a22fa8d22430ad658db0756ecbe59699c1d3d/shell.js",
       "kind": "script",
       "name": "新中市通讯 · 验证版 1.0",
-      "contentHash": "f1fd1dd7",
+      "contentHash": "3c207167",
       "compatibleHashes": [
-        "f1fd1dd7"
+        "3c207167"
       ]
     },
     "updater": {
@@ -47,38 +47,38 @@
     },
     "world": {
       "label": "世界书",
-      "bytes": 19287948,
-      "sha256": "b3a375e5bdf8d2c4d3ed62ef441b9019615d2a050b31cdcc7d3f2633094d05a4",
-      "path": "assets/b3a375e5bdf8d2c4d3ed62ef441b9019615d2a050b31cdcc7d3f2633094d05a4/worldbook.json",
+      "bytes": 19288709,
+      "sha256": "d15c05e8d8599e403bb38bbe84f9ca987896aabb04bd3747281c0b82f911fdb7",
+      "path": "assets/d15c05e8d8599e403bb38bbe84f9ca987896aabb04bd3747281c0b82f911fdb7/worldbook.json",
       "kind": "world",
-      "contentHash": "cb826dce",
+      "contentHash": "fda7d655",
       "compatibleHashes": [
-        "cb826dce"
+        "fda7d655"
       ]
     },
     "fields": {
       "label": "开场白与描述",
       "bytes": 852795,
-      "sha256": "84ec1cd11d6cdb6472f9a97f07e67e2dbdcf3dd11456b65bf9f231738df5131b",
-      "path": "assets/84ec1cd11d6cdb6472f9a97f07e67e2dbdcf3dd11456b65bf9f231738df5131b/cardfields.json",
+      "sha256": "5f1253181fdafd28dfb1cbda4dac4c8a92858edd07c0978063ae668fd527e82d",
+      "path": "assets/5f1253181fdafd28dfb1cbda4dac4c8a92858edd07c0978063ae668fd527e82d/cardfields.json",
       "kind": "fields",
-      "contentHash": "fa369a90",
+      "contentHash": "5745b51c",
       "fieldHashes": {
-        "version": "cabf8ea9",
-        "first_messages": "b5315e00",
+        "version": "30c26dd2",
+        "first_messages": "21a9014d",
         "creator": "806ccad4",
         "creator_notes": "b005410d",
         "description": "ffcaaa85"
       },
       "compatibleHashes": [
-        "fa369a90"
+        "5745b51c"
       ]
     },
     "managed": {
       "label": "托管脚本",
-      "bytes": 151185,
-      "sha256": "e042ec5a4eebddceec3e0d2cf20a70234f1ee0dd3df459d1d55fa42949253367",
-      "path": "assets/e042ec5a4eebddceec3e0d2cf20a70234f1ee0dd3df459d1d55fa42949253367/jailbreaks.json",
+      "bytes": 151990,
+      "sha256": "4134963a3b845eb3723237215357ec5ff4eba7fd3130e2efd76a7c0defc25f49",
+      "path": "assets/4134963a3b845eb3723237215357ec5ff4eba7fd3130e2efd76a7c0defc25f49/jailbreaks.json",
       "kind": "pack",
       "items": [
         {
@@ -112,7 +112,7 @@
         },
         {
           "name": "抗截断-01",
-          "contentHash": "778dc33f",
+          "contentHash": "3147629d",
           "replaces": [
             "抗截断A"
           ]
@@ -123,16 +123,16 @@
           "contentHash": "594c913b"
         }
       ],
-      "contentHash": "b7d202ee",
+      "contentHash": "8ebaa655",
       "compatibleHashes": [
-        "b7d202ee"
+        "8ebaa655"
       ]
     },
     "regex": {
       "label": "官方正则",
-      "bytes": 214095,
-      "sha256": "c5002831e96603b9c1791530850732b1744b6b0c636728171cf2bfa64da112f7",
-      "path": "assets/c5002831e96603b9c1791530850732b1744b6b0c636728171cf2bfa64da112f7/regexscript.json",
+      "bytes": 216504,
+      "sha256": "c50b8b9d59d0fef2d27b7005c07767c2ba904d1e969d32877cbd4a30d143e5c1",
+      "path": "assets/c50b8b9d59d0fef2d27b7005c07767c2ba904d1e969d32877cbd4a30d143e5c1/regexscript.json",
       "kind": "regex",
       "items": [
         {
@@ -185,7 +185,7 @@
         },
         {
           "name": "X站·玩家直播（聊天渲染）",
-          "contentHash": "3978bb24"
+          "contentHash": "f3bfc6c4"
         },
         {
           "name": "X站·玩家直播增量（仅显示过滤）",
@@ -196,9 +196,9 @@
           "contentHash": "378a5dd8"
         }
       ],
-      "contentHash": "a9bcd4b9",
+      "contentHash": "09c00cb9",
       "compatibleHashes": [
-        "a9bcd4b9"
+        "09c00cb9"
       ]
     }
   },
