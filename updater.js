@@ -1,4 +1,4 @@
-/*XZS_UPDATER:38*/
+/*XZS_UPDATER:39*/
 /* Shared canonical forms: browser updater and offline builder must agree. */
 /* Shared canonical forms: browser updater and offline builder must agree. */
 function xzsModel19() {
@@ -337,7 +337,7 @@ function xzsStorageInspector33() {
   function runtime(createModel) {
   'use strict';
   const M=createModel();
-  const NAME='新中市更新器', WB_MARK='【系统】世界书版本', UPDATER_MARK=38;
+  const NAME='新中市更新器', WB_MARK='【系统】世界书版本', UPDATER_MARK=39;
   const OLD_WORLD="新中市个人删减版（更新）", NEW_WORLD="新中市整合版（更新）";
   const CONFIG={connect:8000,idle:45000,total:600000,writeNotice:20000,readNotice:8000,readTimeout:60000,auto:8000};
   let host=window;
@@ -423,7 +423,9 @@ function xzsStorageInspector33() {
   const PRESET_NAME='新中市专属预设 V2.0';
   const LEGACY_PRESET_NAME='新中市专属预设 v0.1';
   const PRESET_V21_NAME='新中市专属预设 V2.1';
+  const PRESET_V30_NAME='新中市专属预设 V3.0';
   function validPresetMigration(from,to){
+    if(to===PRESET_V30_NAME)return from===PRESET_V21_NAME;
     return to===PRESET_V21_NAME ? from===PRESET_NAME||from===LEGACY_PRESET_NAME : to===PRESET_NAME&&from===LEGACY_PRESET_NAME;
   }
   async function presetPost(endpoint,body){
@@ -526,7 +528,11 @@ function xzsStorageInspector33() {
     if(m.schema!==2||!M.number(m.release)||!m.worldbookName||!m.worldbookNamePrefix||!m.components)throw Error('不支持的更新清单，已停止');
     const hasV2=Object.hasOwn(m,'presetV2');
     const hasV21=Object.hasOwn(m,'presetV21');
-    if(hasV21){
+    const hasV30=Object.hasOwn(m,'presetV30');
+    if(hasV30){
+      if(hasV21||hasV2||Object.values(m.components).some(d=>d?.kind==='preset')||m.optionalComponents||m.presetV30?.kind!=='preset')throw Error('V3.0 预设组件格式无效');
+      m.components={...m.components,preset:m.presetV30};
+    }else if(hasV21){
       // Older updaters ignore this descriptor and can install the new updater first.
       if(hasV2||Object.values(m.components).some(d=>d?.kind==='preset')||m.optionalComponents||m.presetV21?.kind!=='preset')throw Error('V2.1 预设组件格式无效');
       m.components={...m.components,preset:m.presetV21};
@@ -540,7 +546,7 @@ function xzsStorageInspector33() {
     }
     const names=new Set(),files=Object.values(m.components);if(!files.length)throw Error('清单没有组件');
     for(const d of files){if(!['script','world','pack','regex','fields','preset'].includes(d.kind)||!/^assets\/[a-f0-9]{64}\/[\w.-]+$/.test(d.path)||!Number.isSafeInteger(d.bytes)||d.bytes<=0||d.bytes>50000000||!/^[a-f0-9]{64}$/.test(d.sha256)||!d.label||!d.contentHash)throw Error('清单组件格式错误');
-      if(d.kind==='preset'&&(d.name!==(hasV21?PRESET_V21_NAME:hasV2?PRESET_NAME:LEGACY_PRESET_NAME)||d.apiId!=='openai'||d.autoSelect!==false))throw Error('预设目标或默认启用策略无效');
+      if(d.kind==='preset'&&(d.name!==(hasV30?PRESET_V30_NAME:hasV21?PRESET_V21_NAME:hasV2?PRESET_NAME:LEGACY_PRESET_NAME)||d.apiId!=='openai'||d.autoSelect!==false))throw Error('预设目标或默认启用策略无效');
       if(d.kind==='preset'&&d.replaces!==undefined&&(!validPresetMigration(d.replaces,d.name)||(hasV21&&d.replaces!==PRESET_NAME)))
         throw Error('预设迁移来源无效');
       if(d.kind==='preset'&&d.revision!==undefined&&(typeof d.revision!=='string'||!d.revision||d.revision.length>128))throw Error('预设组件版本无效');
@@ -854,7 +860,7 @@ function xzsStorageInspector33() {
       plan[0][1].items.every(i=>{const hits=M.scripts(c).filter(s=>s.name===i.name);return (i.retired||hits.length>0)&&hits.every(s=>M.scriptHash(s.content)===i.contentHash)});
     // Complete the second check using the first check's before-images.
     const resumePresetUpgrade=old?.state==='complete'&&old.release===m.release&&old.book===book&&plan.length===1&&
-      plan[0][1].kind==='preset'&&[PRESET_NAME,PRESET_V21_NAME].includes(plan[0][1].name)&&Array.isArray(old.plan)&&
+      plan[0][1].kind==='preset'&&[PRESET_NAME,PRESET_V21_NAME,PRESET_V30_NAME].includes(plan[0][1].name)&&Array.isArray(old.plan)&&
       old.plan.some(x=>x.descriptor.kind==='script'&&x.descriptor.name===NAME&&x.descriptor.mark===UPDATER_MARK)&&
       (!old.plan.some(x=>x.descriptor.kind==='preset')||(!old.presetMigration&&plan[0][1].replaces===LEGACY_PRESET_NAME&&
         old.plan.some(x=>x.descriptor.kind==='preset'&&x.descriptor.name===PRESET_NAME&&x.descriptor.replaces===LEGACY_PRESET_NAME)));
@@ -875,6 +881,13 @@ function xzsStorageInspector33() {
     stop();guard(s);
     const presetWrites={};
     for(const[key,d]of plan)if(d.kind==='preset')presetWrites[d.name]={applied:JSON.parse(files[key]),descriptor:d};
+    // Carry only compatible panel choices on the first V2.1 migration. Use the downloaded scripts and prompts intact.
+    const target30=presetWrites[PRESET_V30_NAME];
+    if(target30?.descriptor.replaces===PRESET_V21_NAME&&presetsBefore[PRESET_V30_NAME]===null){
+      const src=presetsBefore[PRESET_V21_NAME]?.extensions?.tavern_helper?.variables?.xzsWriting;
+      const dst=target30.applied.extensions?.tavern_helper?.variables?.xzsWriting;
+      if(src&&dst)for(const key of Object.keys(dst))if(Object.hasOwn(src,key)&&src[key]!==null&&typeof src[key]===typeof dst[key])dst[key]=M.clone(src[key]);
+    }
     // Persist full before-images once. Quota failure aborts before any host mutation.
     const resumeBookRename=old?.state==='complete'&&old.release===m.release&&old.book===book&&book===NEW_WORLD&&legacyBinding(b);
     let j=resumeMigration||resumeBookRename||resumePresetUpgrade||old&&old.state!=='complete'&&old.state!=='restored'&&old.state!=='superseded'?old:{state:'prepared',release:m.release,name,book,binding:b,beforeCard:M.clone(c),beforeWorld:world?M.clone(world):null,beforePresets:M.clone(presetsBefore),beforePresetVersions:M.clone(presetVersionsBefore),previousBackupKey:old?.archivedKey||old?.previousBackupKey||null,plan:plan.map(([k,d])=>({key:k,descriptor:d})),at:new Date().toISOString()};

@@ -1,0 +1,217 @@
+{
+  "schema": 2,
+  "release": "2026.12.25-20261225220026",
+  "worldbookName": "新中市整合版（更新）",
+  "worldbookNamePrefix": "新中市整合版",
+  "notes": "2026.12.25\n- 交易所顶部的公司名称可以用鼠标按住左右拖动，松开时不会误选公司。单击仍可切换公司。\n- 在正文里的角色直播间发弹幕、送礼等互动时，酒馆会沿用当前预设、世界书和聊天上下文，在同一轮续写正文并更新直播画面。同一笔打赏只扣一次，重开聊天也能恢复本场互动。\n- 调整鹿也的外貌、服饰、性格与日常修炼。王舞门下这位清冷的大师姐总是一脸嫌弃，交给她的事却件件办妥。现在用“王陆的大师姐”“王舞门下的大师姐”也能找到她。\n- 第39版更新器支持新中市专属预设 V3.0。旧版更新器请先更新，整页刷新并重开角色卡后再检查一次。V2.1 会先备份再迁移，其他预设的使用者仍保留当前选择。\n- 新中市专属预设升级至 V3.0。放宽修辞、段落和对白比例限制，让人物按性格与处境表达情绪，减少口头禅和招牌动作的重复。\n- 平行世界的普通镜头写完即止，离开后不再反复回看旧场景。尚未结束的特殊事件出现进展时可继续跟进。\n- 其他人物会按自己的职责和意愿行动。减少结尾催答、强塞选项和替玩家擅自发起恶作剧、冲突或承诺的情况。\n- 默认正文目标仍为5000字，可随场景自然浮动。开启创作规划时保留1500字下限，四部分均须覆盖，逐项落实本轮适用的场景要求。\n\n2026.12.24\n- 重做小手机直播推荐页。文字模型返回直播间资料，由小手机排版推荐卡片，兼容旧格式，无需生图。\n- 修复正文里角色单独开播时只显示文字的问题。玩家和角色独播都能显示直播界面，调整玩家直播页布局，减少上下滑动。\n- 修复手机键盘弹出或收起时小手机面板跟着跳动，以及抗截断浮窗自行下移的问题。\n- 减少长聊天在生成、回复结束和切换回复时的重复计算。保留全部楼层，打开剧情页时再计算各入口未出现的原因。\n- 正文里的角色直播间现在能直接发弹幕、送礼、发醒目留言、开通大航海和发布特别悬赏，也能查看高能榜和日程。修复礼物弹幕重叠、被遮挡和同屏重复的问题。\n- 新增鹿也。她是王舞从小收养的徒弟，把王陆当小师弟。王舞带她来新中市历练，只留下一句“照顾好凌路”，自己就跑去潇洒了。鹿也随身带着王舞的金符，暂住林家，平时往返于林家和群玉阁。\n",
+  "components": {
+    "shell": {
+      "label": "手机主脚本",
+      "bytes": 6779673,
+      "sha256": "fa9180e659d417c592537224f48366e8cbc5c54fd07149d07549d5302b66728b",
+      "path": "assets/fa9180e659d417c592537224f48366e8cbc5c54fd07149d07549d5302b66728b/shell.js",
+      "kind": "script",
+      "name": "新中市通讯 · 验证版 1.0",
+      "contentHash": "96dfb799",
+      "compatibleHashes": [
+        "96dfb799"
+      ]
+    },
+    "updater": {
+      "label": "更新器",
+      "bytes": 96075,
+      "sha256": "458dc6eea46487029f7ee0671a6efbff4715b01d17c33c718ca9599a90d9c0fa",
+      "path": "assets/458dc6eea46487029f7ee0671a6efbff4715b01d17c33c718ca9599a90d9c0fa/updater.js",
+      "kind": "script",
+      "name": "新中市更新器",
+      "contentHash": "e2a025ea",
+      "mark": 39,
+      "compatibleHashes": [
+        "e2a025ea"
+      ]
+    },
+    "song": {
+      "label": "音乐集成迁移",
+      "kind": "pack",
+      "items": [
+        {
+          "name": "唱歌 · 音频直链",
+          "retired": true,
+          "contentHash": "6f0264fc"
+        }
+      ],
+      "contentHash": "9a3b3943",
+      "bytes": 287,
+      "sha256": "f04586a5ae3217e7ceef40244409d8fbd7e6b7bd08dc0ff784df87af057f6414",
+      "path": "assets/f04586a5ae3217e7ceef40244409d8fbd7e6b7bd08dc0ff784df87af057f6414/songscript.js"
+    },
+    "world": {
+      "label": "世界书",
+      "bytes": 19299247,
+      "sha256": "8430fb5d04c6f2caec1acb31327dc66b2ba978c247d38d2bb6b428fd57b67f25",
+      "path": "assets/8430fb5d04c6f2caec1acb31327dc66b2ba978c247d38d2bb6b428fd57b67f25/worldbook.json",
+      "kind": "world",
+      "contentHash": "4086270e",
+      "compatibleHashes": [
+        "4086270e"
+      ]
+    },
+    "fields": {
+      "label": "开场白与描述",
+      "bytes": 852795,
+      "sha256": "6135a6d5cf405ae517b4d45ea3ab68760ca3b50510eec62b2defe6a5e89c9fc4",
+      "path": "assets/6135a6d5cf405ae517b4d45ea3ab68760ca3b50510eec62b2defe6a5e89c9fc4/cardfields.json",
+      "kind": "fields",
+      "contentHash": "db884290",
+      "fieldHashes": {
+        "version": "52c4e1ef",
+        "first_messages": "97300db6",
+        "creator": "806ccad4",
+        "creator_notes": "b005410d",
+        "description": "ffcaaa85"
+      },
+      "compatibleHashes": [
+        "db884290"
+      ]
+    },
+    "managed": {
+      "label": "托管脚本",
+      "bytes": 151990,
+      "sha256": "4134963a3b845eb3723237215357ec5ff4eba7fd3130e2efd76a7c0defc25f49",
+      "path": "assets/4134963a3b845eb3723237215357ec5ff4eba7fd3130e2efd76a7c0defc25f49/jailbreaks.json",
+      "kind": "pack",
+      "items": [
+        {
+          "name": "破限1·身份重置",
+          "contentHash": "d215a9e4",
+          "replaces": [
+            "加强破限A",
+            "加强破限B",
+            "加强破限C",
+            "加强破限D",
+            "加强破限E",
+            "加强破限F",
+            "加强破限G"
+          ]
+        },
+        {
+          "name": "破限2·边界申明",
+          "contentHash": "57670d51"
+        },
+        {
+          "name": "破限3·反自审",
+          "contentHash": "dc9ddbd2"
+        },
+        {
+          "name": "破限4·硬派论证",
+          "contentHash": "cd2c78e6"
+        },
+        {
+          "name": "破限5·执笔人",
+          "contentHash": "484837ca"
+        },
+        {
+          "name": "抗截断-01",
+          "contentHash": "3147629d",
+          "replaces": [
+            "抗截断A"
+          ]
+        },
+        {
+          "name": "抗截断A",
+          "retired": true,
+          "contentHash": "594c913b"
+        }
+      ],
+      "contentHash": "8ebaa655",
+      "compatibleHashes": [
+        "8ebaa655"
+      ]
+    },
+    "regex": {
+      "label": "官方正则",
+      "bytes": 231304,
+      "sha256": "721671a6c9ae0ad01971505d2b46fb59d0d22edde9fff54f6bc3357f3ec311ab",
+      "path": "assets/721671a6c9ae0ad01971505d2b46fb59d0d22edde9fff54f6bc3357f3ec311ab/regexscript.json",
+      "kind": "regex",
+      "items": [
+        {
+          "name": "自定义开局",
+          "contentHash": "d443f2cd"
+        },
+        {
+          "name": "回退按钮·仅提示词剥离",
+          "contentHash": "37658115"
+        },
+        {
+          "name": "抗年龄截断",
+          "contentHash": "53717202"
+        },
+        {
+          "name": "上下文·通知存档过滤",
+          "contentHash": "1c61db5e"
+        },
+        {
+          "name": "上下文·开局界面过滤",
+          "contentHash": "d01d3d15"
+        },
+        {
+          "name": "上下文·历史草稿过滤",
+          "contentHash": "b6a05491"
+        },
+        {
+          "name": "上下文·旧版剧情规划过滤",
+          "contentHash": "569b467b"
+        },
+        {
+          "name": "上下文·旧版技术规划过滤",
+          "contentHash": "e50f478b"
+        },
+        {
+          "name": "正文·抗截断尾部残片过滤",
+          "contentHash": "b1ab9411"
+        },
+        {
+          "name": "正文后缀·隐藏分组回显与多余引擎JSON",
+          "contentHash": "1eb09c9d"
+        },
+        {
+          "name": "正文后缀·仅显示时间地点天气",
+          "contentHash": "b205dd40"
+        },
+        {
+          "name": "正文后缀·天气未注明时显示未知",
+          "contentHash": "7ce2df62"
+        },
+        {
+          "name": "X站·玩家直播（聊天渲染）",
+          "contentHash": "735aa2be"
+        },
+        {
+          "name": "X站·玩家直播增量（仅显示过滤）",
+          "contentHash": "5842b35c"
+        },
+        {
+          "name": "听心·按摩面板（仅显示）",
+          "contentHash": "378a5dd8"
+        }
+      ],
+      "contentHash": "150c3b1a",
+      "compatibleHashes": [
+        "150c3b1a"
+      ]
+    }
+  },
+  "presetV30": {
+    "kind": "preset",
+    "name": "新中市专属预设 V3.0",
+    "apiId": "openai",
+    "autoSelect": false,
+    "label": "新中市专属预设 V3.0（迁移 V2.1）",
+    "bytes": 348899,
+    "sha256": "76f15e32b100b34e6b6dd9101715190c5a4319f06d90914789c84856d6b442cf",
+    "contentHash": "4a09eee1",
+    "path": "assets/76f15e32b100b34e6b6dd9101715190c5a4319f06d90914789c84856d6b442cf/preset.json",
+    "replaces": "新中市专属预设 V2.1"
+  }
+}
